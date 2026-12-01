@@ -38,12 +38,11 @@ export const RENDERS: readonly Picture[] = [
 ];
 
 /**
- * In-process images: the work while it was happening. A slot with no `src` is
- * drawn as an empty frame asking for that photo. To fill one, put the picture in
- * public/images/in-process/ under the name in `file`, then set
- * `src: "/images/in-process/<file>"` and write the caption in your own words.
+ * In-process images: the work while it was happening. To add one, put the
+ * picture in public/images/in-process/ and add an entry with its `src`,
+ * size and a caption in your own words.
  */
-export type InProcess = { label: string; caption: string; src?: string; file?: string; width?: number; height?: number };
+export type InProcess = { label: string; caption: string; src: string; width: number; height: number };
 
 export const IN_PROCESS: readonly InProcess[] = [
   { label: "Paper sketch", src: "/images/process/paper-sketch.webp", width: 1100, height: 759,
@@ -52,16 +51,4 @@ export const IN_PROCESS: readonly InProcess[] = [
     caption: "A frame from the Blender screen recording, mid-way through the model." },
   { label: "Building the site", src: "/video/timelapse-code.jpg", width: 1280, height: 832,
     caption: "A frame from the coding screen recording, the night the site was first built and deployed." },
-  { label: "Notebook page", file: "notebook.jpg",
-    caption: "A photo of the board overview copied into the engineering notebook." },
-  { label: "Team at work", file: "team.jpg",
-    caption: "The team working together: a planning session, a call, a whiteboard." },
-  { label: "Learning the basics", file: "notes.jpg",
-    caption: "Notes taken while watching the circuit-basics videos." },
-  { label: "KiCad on screen", file: "kicad.png",
-    caption: "A screenshot of KiCad with the parts library or the board open." },
-  { label: "Parts research", file: "parts.png",
-    caption: "A screenshot from the JLCPCB parts search, checking stock and price." },
-  { label: "Checking a fix", file: "fix.png",
-    caption: "Before and after one of the revisions, R1 to R10, in your own screenshots." },
 ];

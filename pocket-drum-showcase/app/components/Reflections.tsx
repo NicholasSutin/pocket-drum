@@ -5,7 +5,7 @@ import { IN_PROCESS } from "../data/gallery";
 
 /*
  * Three rubric components, scaffolded for the team to finish in their own
- * words. The text lives in app/content/*.md; the photo slots in
+ * words. The text lives in app/content/*.md; the photos in
  * app/data/gallery.ts (IN_PROCESS). Anything still marked "status: outline"
  * is drawn as a dashed draft so it's obvious what's left to write.
  */
@@ -20,10 +20,8 @@ export function InProcessImages() {
       <h3 id="in-process-title">In process</h3>
     </header>
     <div className="in-process">
-      {IN_PROCESS.map((p) => <figure key={p.label} className={p.src ? "" : "slot"}>
-        {p.src
-          ? <img src={p.src} alt={p.caption} width={p.width} height={p.height} loading="lazy" />
-          : <div className="slot-frame"><span className="label">Add a photo</span><code>public/images/in-process/{p.file}</code></div>}
+      {IN_PROCESS.map((p) => <figure key={p.label}>
+        <img src={p.src} alt={p.caption} width={p.width} height={p.height} loading="lazy" />
         <figcaption><span className="label">{p.label}</span>{p.caption}</figcaption>
       </figure>)}
     </div>

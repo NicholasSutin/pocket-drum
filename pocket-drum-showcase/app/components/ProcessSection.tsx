@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 import { GrowthStatements, InProcessImages, ReflectionEntries } from "./Reflections";
-import { ELECTROBOOM, IN_THE_BOARD, LESSONS, SESSIONS, TIMELAPSES, TOOLS, TOTAL_MINUTES, thumbnail, youtube, type Lesson, type Timelapse } from "../data/process";
+import { ELECTROBOOM, IN_THE_BOARD, LESSONS, SESSIONS, TIMELAPSES, TOOLS, thumbnail, youtube, type Lesson, type Timelapse } from "../data/process";
 
 /*
  * The last section of the page: how we made it. Two looping timelapses, the
@@ -48,42 +48,37 @@ export function ProcessSection() {
 }
 
 /**
- * The timeline, newest first. A fisheye follows the pointer (or, with the
- * pointer elsewhere, the middle of the screen): each entry gets a weight --m
- * from 0 to 1 by how close it is, and the CSS grows and colours it by that.
+ * The timeline, newest first. One entry at a time is in focus: the one whose
+ * middle is nearest the middle of the screen (50vh). It gets the class "on",
+ * and the CSS grows it and turns it from grey to ink and orange.
  */
-const FISHEYE = 340;   // pixels: how far the magnification reaches
 function History() {
   const list = useRef<HTMLOListElement>(null);
   useEffect(() => {
     const ol = list.current;
-    if (!ol || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!ol) return;
     const items = [...ol.children] as HTMLElement[];
-    let pointer: number | null = null;
+    let current: HTMLElement | null = null;
     let frame = 0;
     const update = () => {
       frame = 0;
       const box = ol.getBoundingClientRect();
       if (box.bottom < 0 || box.top > window.innerHeight) return;
-      const focus = pointer ?? window.innerHeight / 2;
+      const mid = window.innerHeight / 2;
+      let best = items[0], bestD = Infinity;
       for (const li of items) {
         const r = li.getBoundingClientRect();
-        const d = (r.top + r.height / 2 - focus) / FISHEYE;
-        li.style.setProperty("--m", Math.exp(-d * d).toFixed(3));
+        const d = Math.abs(r.top + r.height / 2 - mid);
+        if (d < bestD) { bestD = d; best = li; }
       }
+      if (best !== current) { current?.classList.remove("on"); best.classList.add("on"); current = best; }
     };
     const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const move = (e: PointerEvent) => { pointer = e.clientY; queue(); };
-    const leave = () => { pointer = null; queue(); };
-    ol.addEventListener("pointermove", move);
-    ol.addEventListener("pointerleave", leave);
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
     queue();
     return () => {
       cancelAnimationFrame(frame);
-      ol.removeEventListener("pointermove", move);
-      ol.removeEventListener("pointerleave", leave);
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", queue);
     };
@@ -93,18 +88,15 @@ function History() {
     <p className="label">Experience documentation</p>
     <h3 id="history-title">Timeline</h3>
     <dl className="h-totals">
-      <div><dt className="label">Sessions</dt><dd>{SESSIONS.length}</dd></div>
-      <div><dt className="label">Hours</dt><dd>{(TOTAL_MINUTES / 60).toFixed(1)}</dd></div>
       <div><dt className="label">Tools</dt><dd>{TOOLS.length}</dd></div>
     </dl>
     <p className="h-tools-all">{TOOLS.map((t) => <span key={t} className="label">{t}</span>)}</p>
-    <p className="h-assist label">Claude Code assisted in every session</p>
+    <p className="h-assist label">Claude Code assisted throughout</p>
     <ol ref={list}>
       {SESSIONS.map((m, i) => <li key={m.title} className={[i % 2 ? "left" : "right", i === 0 ? "now" : ""].join(" ").trim()}>
         <span className="pill label">{m.date}</span>
         <span className="stem" aria-hidden="true" />
         <div className="h-text">
-          <p className="h-time label">{m.time}{m.minutes ? `, ${m.minutes} min` : ""}</p>
           <p className="h-title">{m.title}</p>
           <p className="h-did">{m.did}</p>
           <p className="h-meta label"><b>Tools</b>{m.tools.join(", ")}</p>
