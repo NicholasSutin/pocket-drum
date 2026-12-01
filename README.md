@@ -1,1 +1,2 @@
-v1
+TODO: the CF worker build settings are different, since the repo root is pushed to github. Perhaps configure a custom wrangler.jsonc, or consider another setting. It's always optional to allow deploy via wrangler CLI as well if it proves to be unnecessary to set up deployments via github pushes. 
+`✘ [ERROR] Could not detect a directory containing static files (e.g. html, css and js) for the project`
