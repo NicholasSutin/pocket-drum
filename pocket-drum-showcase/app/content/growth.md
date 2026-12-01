@@ -54,34 +54,32 @@ status: done
 # CJ
 
 ## Where I started
-status: outline
+status: done
 
-- What did you think engineering was before ENGR 1000?
-- Had you designed a circuit, or anything electronic, before this project?
-- What did you expect this project to be like?
+Coming in, my understanding of circuits was pretty much "it's a loop," and I'd never designed one. I thought engineering was mostly the building part: you make the thing, and if it works, you're done. I expected this project to be about getting a circuit to work. I didn't expect most of it to be catching problems before anything got built, or how much of it would come down to keeping three people on the same page.
 
 ## How my understanding changed
-status: outline
+status: done
 
-- Pick two or three moments from the timeline that changed how you think. For example: finding the LED voltage problem on paper (R1), choosing B3 by drawing to scale (R2), footprints that looked right but failed review (R4 to R7).
-- Engineering as trade-offs: what did you give up for what?
-- Real constraints: parts in stock, datasheets, design rules. How did they shape the design?
-- Documenting as you go: did keeping a log change how you worked?
+The big one for me was communication, especially early on. I wanted us to get moving fast, so in the first few days I made sure everyone knew who was doing what. That part went well. Where I slipped was the middle of the project. I stopped checking in as much, and a couple of times two of us were stuck waiting on the same part decision without realizing it. A quick check-in takes a minute. Waiting on each other cost us a lot more than that.
+
+I also learned that reviewing other people's work is its own skill, separate from building. I went through the site and the scripts, and a script can run without errors and still do the wrong thing, so you can't just trust that it ran. You have to look at what actually came out. That's basically what we figured out about using AI on this project too: it's great at gathering info and drafting, but somebody still has to check the work.
+
+On the technical side, I can actually explain series and parallel now. In series, the current only has one path. In parallel, it splits. You can see both on our board. Power runs in series through the switch, so flipping it cuts everything, while the chip, flash, screen and audio chip all share the 3.3 V rail in parallel.
+
+I also got in the habit of reading the datasheet before anything gets drawn. The LEDs need at least 3.7 V, but a LiPo drops to about 3.0 V when it's nearly dead, which is why we added a 5 V boost converter and a level shifter (R1). And I learned not to trust a part just because it's listed. Our imported footprints looked fine and still failed review (R5 to R7), and the screen we picked turned out to be a whole module, not the bare panel we thought we were getting (R8). Catching that kind of thing on paper is a lot cheaper than catching it on a real board.
 
 ## Connections to coursework
-status: outline
+status: done
 
-- Name specific courses, not just "my classes": [course name] taught me [idea], and it showed up when [moment in this project].
-- Which ideas from ENGR 1000 itself did you use?
-- What do you now want to take a course in because of this project?
+Calculus 1 showed up in two places. The first is the boost converter, the one part I still don't totally get. The voltage across an inductor depends on how fast the current through it changes: V = L × di/dt, which is a derivative. When the converter's switch cuts the current off, the current changes really fast, so di/dt is big and the inductor's voltage jumps. That jump, added on top of the battery's voltage, is how 3 to 4 volts becomes 5. I can follow the math now, even if I still want to understand the circuit itself better, starting with inductors.
+
+The second is the motion on the site, which I reviewed. Nothing on it just teleports: the x-ray's camera and the timeline ease in and out. If you graph position over time, the slope of that curve is the speed. An ease-out starts steep and flattens to zero, so the camera slows into place instead of stopping dead. It's Calc 1 position and velocity, just on a screen instead of a car on a track.
 
 ## Skills I want to keep building
-status: outline
+status: done
 
-- Name two or three skills, each with how you'll build it. For example:
-- PCB design: finish this board's schematic and route it in KiCad.
-- Firmware: write the drum engine and try it in the Wokwi simulator.
-- Hands-on: solder a small kit to see a real board come together.
+PCB design is the first one. I'd like to finish this board's schematic and route it in KiCad. I'm also curious about firmware, so I want to write the drum engine and test it in the Wokwi simulator. And I want to do something hands-on, like soldering a small kit, so I can see a real board come together instead of only working on a screen.
 
 # James
 

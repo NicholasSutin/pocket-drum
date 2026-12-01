@@ -59,7 +59,6 @@ export function ReflectionEntries() {
 export function GrowthStatements() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const left = GROWTH.filter((g) => g.parts.some((p) => p.draft)).length;
   const go = (i: number) => {
     const n = (i + GROWTH.length) % GROWTH.length;
     setActive(n);
@@ -77,7 +76,6 @@ export function GrowthStatements() {
     <header className="p-head">
       <p className="label">Engineering growth statement</p>
       <h3 id="growth-title">Growth</h3>
-      {left ? <p className="label draft-count">{left} of {GROWTH.length} still in outline</p> : null}
     </header>
     <div className="g-tabs" role="tablist" aria-label="Growth statements" onKeyDown={onKey}>
       {GROWTH.map((g, i) => <button key={g.name} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab"
