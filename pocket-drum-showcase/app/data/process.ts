@@ -117,3 +117,10 @@ export const SESSIONS: readonly Session[] = [
 ];
 
 export const TOOLS = [...new Set(SESSIONS.flatMap((s) => s.tools))];
+
+/**
+ * Hours log, shown as a table under the timeline. Empty for now: add a row per
+ * day as { date: "Nov 29", activity: "Planning and parts", hours: 2.5 }.
+ */
+export type HoursRow = { date: string; activity: string; hours: number };
+export const HOURS: readonly HoursRow[] = [];

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 import { GrowthStatements, InProcessImages, ReflectionEntries } from "./Reflections";
-import { ELECTROBOOM, IN_THE_BOARD, LESSONS, SESSIONS, TIMELAPSES, TOOLS, thumbnail, youtube, type Lesson, type Timelapse } from "../data/process";
+import { ELECTROBOOM, HOURS, IN_THE_BOARD, LESSONS, SESSIONS, TIMELAPSES, TOOLS, thumbnail, youtube, type Lesson, type Timelapse } from "../data/process";
 
 /*
  * The last section of the page: how we made it. Two looping timelapses, the
@@ -105,7 +105,26 @@ function History() {
         {m.img ? <figure className="h-pic"><img src={m.img} alt={m.alt ?? ""} loading="lazy" referrerPolicy="no-referrer" /></figure> : null}
       </li>)}
     </ol>
+    <HoursTable />
   </section>;
+}
+
+/** Hours spent, from HOURS in app/data/process.ts. Blank rows until it's filled in. */
+const BLANK_ROWS = 5;
+function HoursTable() {
+  const total = HOURS.reduce((a, r) => a + r.hours, 0);
+  const blanks = Math.max(0, BLANK_ROWS - HOURS.length);
+  return <div className="hours">
+    <h4 id="hours-title">Hours spent</h4>
+    <table aria-labelledby="hours-title">
+      <thead><tr><th scope="col" className="label">Date</th><th scope="col" className="label">Activity</th><th scope="col" className="label">Hours</th></tr></thead>
+      <tbody>
+        {HOURS.map((r, i) => <tr key={i}><td>{r.date}</td><td>{r.activity}</td><td>{r.hours}</td></tr>)}
+        {Array.from({ length: blanks }, (_, i) => <tr key={`blank-${i}`} className="blank"><td /><td /><td /></tr>)}
+      </tbody>
+      <tfoot><tr><th scope="row" colSpan={2} className="label">Total</th><td>{HOURS.length ? total : ""}</td></tr></tfoot>
+    </table>
+  </div>;
 }
 
 /** A YouTube thumbnail that opens the video. */
