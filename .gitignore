@@ -1,0 +1,7 @@
+.DS_Store
+.claude/
+mood-board/
+pocket-drum/
+
+.env.*
+node_modules/
