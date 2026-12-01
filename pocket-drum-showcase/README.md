@@ -15,7 +15,11 @@ npm run deploy
 
 | URL | Purpose |
 | --- | --- |
-| `/` | The whole site, one page: rough sketches and the first render, the "part by part" x-ray (`#parts`), the circuit (`#circuit`), the final renders (`#renders`), then the process (`#process`). The header links to each. |
+| `/` | The whole site, one page: rough sketches and the first render (`#start`), the "part by part" x-ray (`#parts`), how it works (`#how`), the circuit (`#circuit`), the final renders (`#renders`), then the process (`#process`), which holds the rubric's four parts. |
+
+**The header** has two groups of links (`app/root.tsx`): the project (How it works, Parts, Circuit, Renders), then, after a rule, the portfolio's four required parts (Experience `#timeline`, Artifacts `#artifacts`, Reflections `#reflections`, Growth `#growth`), so a grader finds each from the top of the page. On screens under 900 px the two groups sit on two lines under the wordmark.
+
+**The track:** the opening line says "ENGR 1000, Track 1", and the line at the bottom of the page gives the track's full name (GE CoCreate Community Design Fellowship).
 | `/process` | Redirects to `/#process`, for old links. |
 
 ## Part by part (the x-ray on `/`)
@@ -49,7 +53,7 @@ Layer nodes (`PD_layer_*`) move by the offsets in `LAYER_OFFSET_MM`, the same as
 
 **Speed** at 1440 × 900, 2× pixels, on an M4: 0.6 to 2.5 ms a frame on a close-up and 1.3 ms on the overview. The glass and lines are merged into one mesh per callout per layer. Drawing stops while the section is off screen.
 
-**Built for desktop.** It works on a phone, but the layout wasn't tuned for one.
+**Built for desktop.** It works on a phone, but the x-ray's layout wasn't tuned for one. The rest of the page was checked at 390 px wide on 2026-12-01: nothing runs off the side.
 
 ## Pictures on `/`
 
@@ -65,7 +69,27 @@ Layer nodes (`PD_layer_*`) move by the offsets in `LAYER_OFFSET_MM`, the same as
 
 **Type:** three styles only, set at the top of `app/app.css`. Display is Inter 600 (headings), body is Inter 400 (paragraphs and the x-ray notes) and label is mono 600 in small capitals (everything small).
 
-## The circuit (on `/`, after the x-ray)
+## How it works (on `/`, after the x-ray)
+
+The board in plain words, before the circuit section's detail: how you'd use it, and what happens inside when you do. Four panels in the circuit section's layout (`Panel` from `CircuitSection.tsx`):
+
+| Panel | What it shows |
+| --- | --- |
+| 01 Make a beat | The board's face, flat and playable: SOUND picks a drum (kick, snare, hat, clap), the 16 step keys set its hits (orange light), PLAY loops the steps at 120 BPM (white light = playhead) with sound. Numbered markers 1 to 3 tie the keys to the three steps beside it. The knobs and other keys are drawn but do nothing. It stops when it scrolls off screen. |
+| 02 The sound path | Keys → brain → audio chip → speaker, with the memory chip feeding the brain. |
+| 03 The power path | USB-C → charger → battery → switch in series, then 3.3 V and the 5 V boost in parallel, and why the boost exists (R1), linking to the battery curve. |
+| 04 The key grid | 23 keys on a 5 × 5 grid read with 10 pins. The brain's row scan runs slowed down (orange row); a held key's column answers when its row is on. Click a key to hold it. Still with reduced motion. |
+
+| File | Job |
+| --- | --- |
+| `app/data/how.ts` | The starting beat, the tempo, and the blocks and wires of the two diagrams. |
+| `app/components/how/HowItWorks.tsx` | The section, the two diagrams and the key grid. |
+| `app/components/how/BeatDemo.tsx` | The playable board. Steps are scheduled 120 ms ahead on the audio clock, so the beat stays steady. |
+| `app/components/how/drumSynth.ts` | The four drum sounds in Web Audio, the same as `../pocket-drum/animations/js/synth.js`. A stand-in for the firmware's sound engine, and the page says so. |
+
+The diagrams are wide. Under 700 px they keep a 600 px width and scroll sideways, with a "Swipe to see it all" hint.
+
+## The circuit (on `/`, after How it works)
 
 ![The circuit section: the eight design steps as a flowchart, with the revision loop under it](../pocket-drum/screenshots/site-2026-12-01/circuit-flow.png)
 
@@ -99,13 +123,13 @@ How we made it, below everything else. Data in `app/data/process.ts`, markup in 
   - building the site: the two coding recordings merged, 39 minutes in 41 seconds (8.4 MB);
   - modelling in Blender: the four Blender recordings merged at double speed (3.1 MB).
   - Made by `zsh scripts/make-timelapses.sh` from `../pocket-drum/videos/screen-recordings/` (needs ffmpeg).
-  - **Before publishing:** the coding recording shows the whole screen: the Cloudflare dashboard (with the account ID in the address bar), the GitHub username, the terminal's user name and other chat titles. It's encoded at 1280 px so small text is hard to read. Only 17 frames were checked by eye, so watch it through once before deploying.
+  - **Before publishing:** the coding recording shows the whole screen: the Cloudflare dashboard (with the account ID in the address bar), the GitHub username, the terminal's user name and other chat titles. It's encoded at 1280 px so small text is hard to read. Only 17 frames were checked by eye, so watch it through once before deploying. 16 more frames (one every 2.5 s) were checked on 2026-12-01 and showed: the Cloudflare account ID, readable in the dashboard's address bar, and the name of a build token (not its value); the other repository names in GitHub's new-repository dropdown; `nick@MBA` and a listing of the school folders in the terminal; Google searches signed in; a Codex panel showing the ChatGPT plan. No passwords, token values or email addresses showed up in those frames. Someone still needs to watch it all the way through.
 - **Where we started:** the three circuit-basics videos from `../process.md`, ElectroBOOM's large. Thumbnails load from YouTube (`i.ytimg.com`), and each opens the video. Two lines tie series and parallel to this board's power path and 3.3 V rail.
-- **Timeline (`#timeline`), labelled "Experience documentation":** the rubric's experience documentation. Every working session, earliest first, each with its date, time window and minutes, what was done, the tools and the skills, and a picture where one exists. Above it: totals (sessions, hours, tools), every tool as a chip, and a line saying Claude Code assisted throughout.
+- **Timeline (`#timeline`), labelled "Experience documentation":** the rubric's experience documentation. Every working session, earliest first, each with its date, what was done, the tools and the skills, and a picture where one exists. Above it: two totals (the hours from the time log, linking down to it, and the tools), every tool as a chip, and a line saying Claude Code assisted throughout.
   - **Fisheye:** each entry gets a weight `--m` (0 to 1) from its distance to the pointer, or to the middle of the screen when the pointer is elsewhere. The CSS scales the text by up to 16% and the pill by 25%, thickens the line, and blends grey into ink and orange by that weight. Reach: `FISHEYE` (340 px) in `ProcessSection.tsx`. The text column is capped at 25.5rem so a magnified entry stays inside the page at 1440 px. Reduced motion holds a fixed middle state.
   - **Type:** three styles only: display for the heading, totals and entry titles; body for what was done; one label size (`--tl`, 0.84rem) for dates, times, tools and skills.
   - Sessions are `SESSIONS` in `app/data/process.ts`, from the session timeline in `../HANDOFF.md` and the files' dates. The minutes are the length of each window, not anyone's logged hours: replace or add to them with the team's own time. Add a session there whenever the team works.
-- **In process (`#in-process`), labelled "Design artifacts":** nine picture slots in `IN_PROCESS` (`app/data/gallery.ts`). Three are filled from what exists (the paper sketch, a Blender frame, a coding frame). Six are empty dashed frames that name the photo they want and its file name: drop the photo in `public/images/in-process/`, set `src`, and rewrite the caption.
+- **Artifacts (`#artifacts`), labelled "Design artifacts":** an index of every artifact on the page, sorted into the rubric's kinds (sketches, CAD and model screenshots, exploded views, process diagrams, video, notes). Each entry says what it shows and why it matters, and links to where it is. A closing line says why there are no disassembly photos (nothing was built). Entries are `ARTIFACTS` in `app/data/gallery.ts`: add one whenever an artifact goes on the page. It replaced the "In process" pictures, which only repeated pictures shown elsewhere on the page.
 - **Reflections (`#reflections`) and Growth (`#growth`):** the team's own words, kept in Markdown so they're easy to write:
   - `app/content/reflections.md`: one `## ` entry each, with `kind:`, `date:` and `status:` lines. Nine outlines are there (decisions, a success, failures, team, lessons), each with the facts from the logs and questions to answer.
   - `app/content/growth.md`: one `# Name` statement per person, in the rubric's four parts.

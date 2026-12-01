@@ -36,7 +36,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <header className="site-header">
           <Link className="wordmark" to="/">Pocket Drum</Link>
-          <nav aria-label="Sections"><a href="/#parts">Parts</a><a href="/#circuit">Circuit</a><a href="/#renders">Renders</a><a href="/#process">Process</a></nav>
+          <nav aria-label="Sections">
+            <div aria-label="The project" role="group"><a href="/#how">How it works</a><a href="/#parts">Parts</a><a href="/#circuit">Circuit</a><a href="/#renders">Renders</a></div>
+            <div aria-label="The portfolio" role="group" className="portfolio"><a href="/#timeline">Experience</a><a href="/#artifacts">Artifacts</a><a href="/#reflections">Reflections</a><a href="/#growth">Growth</a></div>
+          </nav>
         </header>
         {children}
         <ScrollRestoration />

@@ -57,7 +57,8 @@ export function CircuitSection() {
   </section>;
 }
 
-function Panel({ id, n, title, note, next, children }: { id: string; n: string; title: string; note: string; next?: boolean; children: ReactNode }) {
+/** One step: number, title and one line on the left (sticky), the picture or diagram on the right. Also used by How it works. */
+export function Panel({ id, n, title, note, next, children }: { id: string; n: string; title: string; note: string; next?: boolean; children: ReactNode }) {
   return <article id={id} className={`c-panel${next ? " next" : ""}`}>
     <div className="c-text">
       <p className="label c-n">{n}</p>

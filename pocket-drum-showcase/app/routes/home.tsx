@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 
 import { CircuitSection } from "../components/circuit/CircuitSection";
+import { HowItWorks } from "../components/how/HowItWorks";
 import { ProcessSection } from "../components/ProcessSection";
 import { PROCESS, RENDERS } from "../data/gallery";
 import { CALLOUTS, STOPS } from "../data/pocket-drum";
@@ -9,7 +10,7 @@ import type { Route } from "./+types/home";
 const ExplodedViewer = lazy(() => import("../components/three/ExplodedViewer").then((module) => ({ default: module.ExplodedViewer })));
 
 export function meta({}: Route.MetaArgs) {
-  return [{ title: "Pocket Drum — Showcase" }, { name: "description", content: "A scroll-led engineering showcase for the Pocket Drum concept." }];
+  return [{ title: "Pocket Drum — Showcase" }, { name: "description", content: "Pocket Drum: a 16-step drum machine circuit board, designed for ENGR 1000 (Track 1). How it works, part by part, the circuit, renders, and our process, reflections and growth." }];
 }
 
 const LAST = STOPS.length - 1;
@@ -60,9 +61,9 @@ export default function Home() {
   const callout = STOPS[stop]?.callout ?? null;
 
   return <main className="showcase">
-    <section className="opening">
+    <section id="start" className="opening">
       <div className="opening-title">
-        <p className="eyebrow">ENGR 1000 circuit concept</p>
+        <p className="eyebrow">ENGR 1000, Track 1</p>
         <h1>Pocket<br /><em>Drum</em></h1>
         <p>A 16-step drum machine explored from the outside in.</p>
         <span className="scroll-cue">Scroll to disassemble<b>↓</b></span>
@@ -100,6 +101,8 @@ export default function Home() {
         <p className={`xray-hint ${stop === 0 ? "on" : ""}`}>Scroll<b>↓</b><span>Drag to turn</span></p>
       </div>
     </section>
+
+    <HowItWorks />
 
     <CircuitSection />
 

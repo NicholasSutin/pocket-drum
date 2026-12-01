@@ -1,12 +1,12 @@
 import { useEffect, useRef } from "react";
 
-import { GrowthStatements, InProcessImages, ReflectionEntries } from "./Reflections";
+import { DesignArtifacts, GrowthStatements, ReflectionEntries } from "./Reflections";
 import { ELECTROBOOM, HOURS, IN_THE_BOARD, LESSONS, SESSIONS, TIMELAPSES, TOOLS, thumbnail, youtube, type Lesson, type Timelapse } from "../data/process";
 
 /*
  * The last section of the page: how we made it. Two looping timelapses, the
  * videos we learned the basics from (ElectroBOOM first), the timeline
- * (experience documentation), then the in-process images, reflection entries
+ * (experience documentation), then the design artifacts index, reflection entries
  * and growth statements (components/Reflections.tsx). Data in
  * app/data/process.ts; the team's own words in app/content/*.md.
  */
@@ -39,12 +39,12 @@ export function ProcessSection() {
     </article>
 
     <History />
-    <InProcessImages />
+    <DesignArtifacts />
     <ReflectionEntries />
     <GrowthStatements />
     <HoursTable />
 
-    <p className="label page-end">Pocket Drum, ENGR 1000, November 2026</p>
+    <p className="label page-end">Pocket Drum, ENGR 1000 Track 1: GE CoCreate Community Design Fellowship, November 2026</p>
   </section>;
 }
 
@@ -89,6 +89,7 @@ function History() {
     <p className="label">Experience documentation</p>
     <h3 id="history-title">Timeline</h3>
     <dl className="h-totals">
+      <div><dt className="label"><a href="#hours">Hours ↓</a></dt><dd>{TOTAL_HOURS}</dd></div>
       <div><dt className="label">Tools</dt><dd>{TOOLS.length}</dd></div>
     </dl>
     <p className="h-tools-all">{TOOLS.map((t) => <span key={t} className="label">{t}</span>)}</p>
@@ -114,9 +115,11 @@ function History() {
  * A row whose hours are still null is drawn with a dashed blank, like the
  * other scaffolds; the count of blanks shows in orange until they're all in.
  */
+const TOTAL_HOURS = +HOURS.reduce((a, r) => a + (r.hours ?? 0), 0).toFixed(2);
+
 function HoursTable() {
   const left = HOURS.filter((r) => r.hours == null).length;
-  const total = +HOURS.reduce((a, r) => a + (r.hours ?? 0), 0).toFixed(2);
+  const total = TOTAL_HOURS;
   return <section id="hours" className="p-block" aria-labelledby="hours-title">
     <header className="p-head">
       <p className="label">Time log</p>

@@ -3,12 +3,12 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import growthMd from "../content/growth.md?raw";
 import { sections, statements, type Block, type Section } from "../content/parse";
 import reflectionsMd from "../content/reflections.md?raw";
-import { IN_PROCESS } from "../data/gallery";
+import { ARTIFACTS } from "../data/gallery";
 
 /*
- * Three rubric components, scaffolded for the team to finish in their own
- * words. The text lives in app/content/*.md; the photos in
- * app/data/gallery.ts (IN_PROCESS). Reflections and Growth are plain text in
+ * Three rubric components. Design artifacts is an index of every artifact on
+ * the page, from ARTIFACTS in app/data/gallery.ts. Reflections and Growth are
+ * the team's own words, in app/content/*.md, shown as plain text in
  * one column: a heading per entry, then its paragraphs and lists. Anything
  * still marked "status: outline" gets a small orange "Outline" tag beside its
  * heading so it's obvious what's left to write.
@@ -17,18 +17,22 @@ import { IN_PROCESS } from "../data/gallery";
 const REFLECTIONS = sections(reflectionsMd);
 const GROWTH = statements(growthMd);
 
-export function InProcessImages() {
-  return <section id="in-process" className="p-block" aria-labelledby="in-process-title">
+export function DesignArtifacts() {
+  return <section id="artifacts" className="p-block" aria-labelledby="artifacts-title">
     <header className="p-head">
       <p className="label">Design artifacts</p>
-      <h3 id="in-process-title">In process</h3>
+      <h3 id="artifacts-title">Artifacts</h3>
+      <p className="p-sub">Everything we made, sorted by kind. Each one links to where it is on the page.</p>
     </header>
-    <div className="in-process">
-      {IN_PROCESS.map((p) => <figure key={p.label}>
-        <img src={p.src} alt={p.caption} width={p.width} height={p.height} loading="lazy" />
-        <figcaption><span className="label">{p.label}</span>{p.caption}</figcaption>
-      </figure>)}
+    <div className="artifacts">
+      {ARTIFACTS.map((k) => <section key={k.kind} aria-label={k.kind}>
+        <p className="label a-kind">{k.kind}<i>{k.items.length}</i></p>
+        <ul>{k.items.map((a) => <li key={a.title}>
+          <a href={a.href}><b>{a.title}</b><span>{a.note}</span><span className="label">{a.where} ↑</span></a>
+        </li>)}</ul>
+      </section>)}
     </div>
+    <p className="label a-none">Nothing was built, so there are no disassembly photos. The exploded views stand in for them.</p>
   </section>;
 }
 
