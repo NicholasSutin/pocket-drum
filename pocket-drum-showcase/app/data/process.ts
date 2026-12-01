@@ -5,7 +5,7 @@
  * - Timelapses: made from ../pocket-drum/videos/screen-recordings by
  *   scripts/make-timelapses.sh. Lengths below are the source recordings'.
  * - Videos: the circuit-basics list in ../process.md.
- * - Sessions: the session timeline in ../HANDOFF.md and the file dates.
+ * - Sessions: what happened is from ../HANDOFF.md; dates follow HOURS below.
  */
 
 export type Timelapse = { src: string; poster: string; label: string; note: string; width: number; height: number };
@@ -36,8 +36,8 @@ export const IN_THE_BOARD: readonly { kind: string; line: string }[] = [
 
 /**
  * Every working session, earliest first: the rubric's experience documentation
- * (dates, what happened, tools, skills), from the session timeline in
- * HANDOFF.md and the dates of the files it produced.
+ * (dates, what happened, tools, skills). Dates follow the hours log (HOURS,
+ * below); keep the two in step when either changes.
  */
 export type Session = {
   date: string;
@@ -50,68 +50,68 @@ export type Session = {
 };
 
 export const SESSIONS: readonly Session[] = [
-  { date: "Nov 29", title: "Plan and ideas",
+  { date: "Nov 13", title: "Plan and ideas",
     did: "Read the assignment plan and rubric. Fifteen circuit ideas in two rounds.",
     tools: ["Claude Code"], skills: "Working back from the rubric" },
-  { date: "Nov 29", title: "Mood board",
+  { date: "Nov 14", title: "Mood board",
     did: "Teenage Engineering's exploded views and a 90s drum machine set the look.",
     tools: ["Google Images", "yt-dlp"], skills: "Visual research" },
-  { date: "Nov 29", title: "Parts first",
+  { date: "Nov 15", title: "Parts first",
     did: "Chose the pocket drum. 19 real parts from JLCPCB's stock, about $13 a board. A pin budget, and the LEDs' 5 V problem caught on paper (R1).",
     tools: ["JLCPCB parts library", "Datasheets"], skills: "Choosing parts; reading datasheets" },
-  { date: "Nov 29", title: "Layouts to scale",
+  { date: "Nov 17", title: "Layouts to scale",
     did: "Six layouts drawn to scale with a clash check. The knobs moved from 1 mm to 52 mm apart (R2). B3 chosen and every part's position listed for KiCad.",
     tools: ["Python", "SVG"], skills: "Drawing to scale; comparing options",
     img: "/images/process/layout-b3.webp", alt: "Layout B3 drawn on a black board with gold keys" },
-  { date: "Nov 29", title: "Initial Blender mockup",
+  { date: "Nov 18", title: "Initial Blender mockup",
     did: "Layout B3 built in Blender from the real part sizes: 369 parts, seven layers, four renders.",
     tools: ["Blender", "Python"], skills: "3D modelling from part sizes",
     img: "/images/process/render-v1.webp", alt: "The first Blender render, layers pulled apart" },
-  { date: "Nov 29", title: "Four finishes",
+  { date: "Nov 19", title: "Four finishes",
     did: "Three more finishes and an enclosure concept, rendered in Cycles. A battery plug clash found and fixed (R3).",
     tools: ["Blender Cycles"], skills: "Colour, material and finish",
     img: "/images/history/finishes-v2.webp", alt: "The four finishes in a row, version 2" },
-  { date: "Nov 30", title: "Circuit basics",
+  { date: "Nov 20", title: "Circuit basics",
     did: "Three videos on how circuits work, ElectroBOOM's first: what a circuit is, series and parallel, current.",
     tools: ["YouTube"], skills: "Series and parallel circuits",
     img: "https://i.ytimg.com/vi/AMXWm_bnsTE/maxresdefault.jpg", alt: "ElectroBOOM's video thumbnail: What's a circuit" },
-  { date: "Nov 30", title: "Into KiCad",
+  { date: "Nov 21", title: "Into KiCad",
     did: "Checked the plan against the rubric, then set up KiCad: board outline, JLCPCB's rules, 18 parts imported, every footprint run through DRC.",
     tools: ["KiCad", "easyeda2kicad", "LCSC"], skills: "Design rules; DRC",
     img: "/images/circuit/kicad-parts-check.webp", alt: "KiCad render of a test board with one of every footprint" },
-  { date: "Nov 30", title: "Footprint fixes",
+  { date: "Nov 22", title: "Footprint fixes",
     did: "Revisions R4 to R9: three imported footprints failed review and were swapped for KiCad's; a bare glass screen; the speaker drawn from its datasheet.",
     tools: ["KiCad", "build123d"], skills: "Checking imported parts; modelling from datasheets",
     img: "/images/circuit/kicad-front.webp", alt: "KiCad render of the OLED panel and speaker grille" },
-  { date: "Nov 30", title: "Redrawn for the screen",
+  { date: "Nov 24", title: "Redrawn for the screen",
     did: "Sketch v0.3 and 3D model v3 for the real panel, its flex tail folding under it (R10). A one-page notebook overview to copy by hand.",
     tools: ["Python", "Blender"], skills: "A cable's length is a design constraint",
     img: "/images/history/screen-redraw.webp", alt: "The top of the board before and after: the assumed screen and the real panel" },
-  { date: "Nov 30", title: "Web animations",
+  { date: "Nov 25", title: "Web animations",
     did: "Three live 3D loops of the board playing a beat: keys press, knobs turn, lights follow, the screen draws.",
     tools: ["three.js"], skills: "Real-time 3D for the web",
     img: "/images/history/animations.webp", alt: "Poster of the hero animation: the board beside the title" },
-  { date: "Dec 1", title: "Blue finishes",
+  { date: "Nov 26", title: "Blue finishes",
     did: "Three blue finishes and six fixed-camera shots planned for videos. The Blender work screen-recorded.",
     tools: ["Blender", "Python"], skills: "Planning camera shots",
     img: "/video/timelapse-blender.jpg", alt: "A frame of the Blender timelapse" },
-  { date: "Dec 1", title: "The site begins",
+  { date: "Nov 27", title: "The site begins",
     did: "A React Router site on Cloudflare Workers: first commit, the 3D model loading, the first deploys. Screen-recorded for the timelapse.",
     tools: ["React Router", "Cloudflare Workers", "Git", "VS Code"], skills: "Web development; deploying",
     img: "/video/timelapse-code.jpg", alt: "A frame of the coding timelapse" },
-  { date: "Dec 1", title: "Paper sketch",
+  { date: "Nov 28", title: "Paper sketch",
     did: "The board drawn by hand in the notebook: front and side views, with eleven numbered callouts.",
     tools: [], skills: "Sketching to scale; choosing what to call out",
     img: "/images/process/paper-sketch.webp", alt: "Hand-drawn board with eleven numbered callouts" },
-  { date: "Dec 1", title: "Part by part",
+  { date: "Nov 29", title: "Part by part",
     did: "The x-ray: scrolling lights up each of the paper sketch's eleven callouts while the rest of the board turns to glass.",
     tools: ["React Three Fiber", "GLSL", "Blender"], skills: "Shaders; scroll-driven 3D",
     img: "/images/history/site.webp", alt: "The site's x-ray: the board with the sketch's eleven numbered callouts" },
-  { date: "Dec 1", title: "The circuit, drawn",
+  { date: "Nov 30", title: "The circuit, drawn",
     did: "Rough work on the first screen, final renders at the bottom, drag to turn, and the circuit section: footprints exported from KiCad, the block diagram, pin and power budgets.",
     tools: ["kicad-cli", "SVG", "React"], skills: "Turning a parts list into diagrams",
     img: "/images/history/circuit.webp", alt: "The site's block diagram of the circuit" },
-  { date: "Dec 1", title: "Process and timeline",
+  { date: "Nov 30", title: "Process and timeline",
     did: "The site became one page. Timelapses cut from our screen recordings, the videos we learned from, this log, and frames for our reflections.",
     tools: ["ffmpeg", "React"], skills: "Editing video for the web; documenting as we go" },
 ];

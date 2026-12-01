@@ -102,13 +102,13 @@ export const BOOST_V = 5;
 export type Step = { n: string; title: string; date: string; anchor: string; next?: boolean };
 
 export const STEPS: readonly Step[] = [
-  { n: "01", title: "Spec", date: "Nov 29", anchor: "c-spec" },
-  { n: "02", title: "Real parts", date: "Nov 29", anchor: "c-parts" },
-  { n: "03", title: "Block diagram", date: "Nov 29", anchor: "c-wiring" },
-  { n: "04", title: "Pin and power budget", date: "Nov 29", anchor: "c-budget" },
-  { n: "05", title: "Sketch to scale", date: "Nov 29", anchor: "c-sketch" },
-  { n: "06", title: "KiCad check", date: "Nov 30", anchor: "c-kicad" },
-  { n: "07", title: "Revise", date: "Nov 29–30", anchor: "c-revise" },
+  { n: "01", title: "Spec", date: "Nov 15", anchor: "c-spec" },
+  { n: "02", title: "Real parts", date: "Nov 15", anchor: "c-parts" },
+  { n: "03", title: "Block diagram", date: "Nov 15", anchor: "c-wiring" },
+  { n: "04", title: "Pin and power budget", date: "Nov 15", anchor: "c-budget" },
+  { n: "05", title: "Sketch to scale", date: "Nov 17", anchor: "c-sketch" },
+  { n: "06", title: "KiCad check", date: "Nov 21", anchor: "c-kicad" },
+  { n: "07", title: "Revise", date: "Nov 15–24", anchor: "c-revise" },
   { n: "08", title: "Schematic and PCB", date: "Next", anchor: "c-next", next: true },
 ];
 

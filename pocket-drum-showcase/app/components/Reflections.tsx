@@ -1,3 +1,5 @@
+import { useRef, useState, type KeyboardEvent } from "react";
+
 import growthMd from "../content/growth.md?raw";
 import { sections, statements, type Block, type Section } from "../content/parse";
 import reflectionsMd from "../content/reflections.md?raw";
@@ -48,15 +50,46 @@ export function ReflectionEntries() {
   </section>;
 }
 
+/**
+ * One tab per person ("# Name" in growth.md, in file order). Every statement
+ * is in the page; the ones not selected are hidden. Arrow keys, Home and End
+ * move between tabs. A tab whose statement still has an outline part gets an
+ * orange dot.
+ */
 export function GrowthStatements() {
+  const [active, setActive] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const left = GROWTH.filter((g) => g.parts.some((p) => p.draft)).length;
+  const go = (i: number) => {
+    const n = (i + GROWTH.length) % GROWTH.length;
+    setActive(n);
+    tabs.current[n]?.focus();
+  };
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const to = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: GROWTH.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    go(to);
+  };
+  const id = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
   return <section id="growth" className="p-block" aria-labelledby="growth-title">
     <header className="p-head">
       <p className="label">Engineering growth statement</p>
       <h3 id="growth-title">Growth</h3>
+      {left ? <p className="label draft-count">{left} of {GROWTH.length} still in outline</p> : null}
     </header>
+    <div className="g-tabs" role="tablist" aria-label="Growth statements" onKeyDown={onKey}>
+      {GROWTH.map((g, i) => <button key={g.name} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab"
+        id={`g-tab-${id(g.name)}`} aria-controls={`g-panel-${id(g.name)}`} aria-selected={i === active}
+        tabIndex={i === active ? 0 : -1} className="label" onClick={() => setActive(i)}>
+        {g.name}
+        {g.parts.some((p) => p.draft) ? <i title="Still in outline" aria-hidden="true" /> : null}
+      </button>)}
+    </div>
     <div className="prose">
-      {GROWTH.map((g) => <article key={g.name}>
-        <h4>{g.name}</h4>
+      {GROWTH.map((g, i) => <article key={g.name} role="tabpanel" id={`g-panel-${id(g.name)}`}
+        aria-labelledby={`g-tab-${id(g.name)}`} hidden={i !== active} tabIndex={0}>
         {g.parts.map((part) => <Part key={part.title} part={part} />)}
       </article>)}
     </div>

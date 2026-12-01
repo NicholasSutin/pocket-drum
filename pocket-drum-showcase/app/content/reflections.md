@@ -19,7 +19,7 @@ The facts come from revisions.md and HANDOFF.md.
 
 ## Fifteen ideas, one drum machine
 kind: Decision
-date: Nov 29
+date: Nov 13
 status: done
 
 Round one had five ideas and none of them got me excited. A macropad, an air monitor, a 555 synth, an LED clock, a name badge. They worked, but they felt like homework. So we did a second round and the pocket drum machine stood out right away. It had a demo you could actually play, it had the Teenage Engineering look, and it gave us a reason to learn how real circuits work.
@@ -28,7 +28,7 @@ Nobody really fought for a different one. As soon as the drum machine came up, w
 
 ## Caught on paper: the LEDs need 5 V
 kind: Success
-date: Nov 29
+date: Nov 15
 status: done
 
 The SK6812 step LEDs need at least 3.7 V. A LiPo sags to about 3.0 V when it's almost dead, so near the end of the battery the lights would dim or quit. We caught it by reading the minimum voltage in every datasheet before we drew anything. The fix was a 5 V boost converter (TPS61023) and a level shifter on the data line.
@@ -37,7 +37,7 @@ If we'd missed it, the lights would just fade as the battery died and we probabl
 
 ## Portrait, then B3
 kind: Decision
-date: Nov 29
+date: Nov 17
 status: done
 
 We drew six layouts to scale. A and B put the two knobs 1 mm apart, which is way too close for fingers. B3 moved them 52 mm apart, kept the speaker firing forward, and didn't need any new parts. B2 Slim was the runner up but its speaker fired out the back.
@@ -46,7 +46,7 @@ Drawing to scale showed stuff the parts list couldn't. A layout can look fine in
 
 ## Three footprints failed review
 kind: Failure
-date: Nov 30
+date: Nov 21 to 22
 status: done
 
 The footprints we imported from LCSC looked fine and weren't. The USB-C pads sat 0.10 mm apart, too close for black solder mask. The knob's keep-out outline crossed itself. The LED had no window for its light. We caught it with a test board that held every footprint, run through JLCPCB's rules.
@@ -55,7 +55,7 @@ The fix was to use KiCad's own checked footprints and realign the 3D models, che
 
 ## A module isn't a panel
 kind: Decision
-date: Nov 30
+date: Nov 22 to 24
 status: done
 
 The screen we listed turned out to be a 27 x 28 mm module on a pin header, not a bare panel. We switched to a bare 1.3 mm glass panel and then redrew the sketch and the 3D model around it. That cost us about ten small parts the module had built in, and one more chip pin.
@@ -64,7 +64,7 @@ I think it was worth it. The panel sits flush and looks like the design instead 
 
 ## The exploded view looked wrong
 kind: Failure
-date: Dec 1
+date: Nov 29
 status: done
 
 The first exploded view on the site turned every part that wasn't in focus into a triangle wireframe. It just read as noise. The fix was to keep the focused part solid, turn the rest into glass, and follow the eleven callouts on the paper sketch.
@@ -73,16 +73,16 @@ If I did it again I'd start from the sketch order instead of trying to make the 
 
 ## How we split the work
 kind: Team
-date: Nov 29 to Dec 1
+date: Nov 13 to 30
 status: done
 
-Honestly we split it by what each of us was already into. [Name] took power and the boost circuit, [Name] took the chip and the parts list, [Name] took the case and the 3D model, and I took the site and the writeups. We decided it in the first meeting by just saying what we wanted, no big system.
+We split it by what each of us was already into. James researched which parts to get and which tools people use for a CAD and circuit workflow, and he's the one who recommended KiCad. CJ reviewed the site and the scripts and worked with us on the visuals. He also communicated really well at the start, which is what got us going. I did the 3D renders and the sketches, reviewed the layout, deployed the site, and made the close-up, see-through view that steps through the board's eleven parts.
 
 We disagreed once about the screen and settled it by picking the cheaper panel that still fit the sketch. What I'd change is checking in more. A couple of times two of us were waiting on the same part decision and didn't know it.
 
 ## Learning circuits from ElectroBOOM
 kind: Lesson
-date: Nov 30
+date: Nov 20
 status: done
 
 Before the videos I knew circuits were loops and that was about it. I couldn't have explained series and parallel in a way that would help me build something.
@@ -95,7 +95,7 @@ The boost converter is the part I still don't fully get, especially how its swit
 
 ## Working with an AI assistant
 kind: Lesson
-date: Nov 29 to Dec 1
+date: Nov 13 to 30
 status: done
 
 Claude Code did a lot of the boring research. It searched parts with web connectors, checked stock and prices, wrote the scripts, and helped with this site. We made the 3D models.

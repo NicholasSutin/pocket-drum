@@ -251,6 +251,16 @@ h2 { font-size:clamp(2.8rem,5.5vw,6rem); }
 .prose ul { list-style:disc; margin:0 0 1rem; padding-left:1.3rem; }
 .prose li { margin:0 0 .6rem; }
 .prose li::marker { color:#9a988f; }
+/* Growth tabs (Reflections.tsx GrowthStatements): one per person, the selected one filled in ink. */
+.g-tabs { display:flex; margin:0 auto 3.6rem; max-width:44rem; }
+.g-tabs button { align-items:center; background:none; border:1px solid var(--ink); color:var(--ink); cursor:pointer; display:flex; flex:1; font-size:.9rem; gap:.6rem; justify-content:center; padding:1.1rem 1rem; transition:background .2s, color .2s; }
+.g-tabs button + button { border-left:0; }
+.g-tabs button:hover { color:var(--orange); }
+.g-tabs button[aria-selected="true"] { background:var(--ink); color:var(--paper); }
+.g-tabs button:focus-visible, .prose [role="tabpanel"]:focus-visible { outline:2px solid var(--orange); outline-offset:4px; }
+.g-tabs i { background:var(--orange); border-radius:50%; display:inline-block; height:.45rem; width:.45rem; }
+.prose article[role="tabpanel"] { margin-top:0; }
+.prose [role="tabpanel"] > section:first-child h5 { margin-top:0; }
 @media (max-width:900px) { .in-process { grid-template-columns:1fr; } }
 /* Hours (ProcessSection.tsx HoursTable): a blank cell is a dashed box to fill in. */
 .hours { border-collapse:collapse; margin:0 auto; max-width:62rem; width:100%; }
