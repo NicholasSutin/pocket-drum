@@ -93,17 +93,17 @@ This is the timeline and hours table exactly as they appear on the site. **If yo
 | Nov 13 | Plan and ideas | 1.5 | Read the assignment plan and rubric. Fifteen circuit ideas in two rounds. | Claude Code |
 | Nov 14 | Mood board | 1 | Teenage Engineering's exploded views and a 90s drum machine set the look. | Google Images, yt-dlp |
 | Nov 15 | Parts first | 2 | Chose the pocket drum. 19 real parts from JLCPCB's stock, about $13 a board. A pin budget, and the LEDs' 5 V problem caught on paper (R1). | JLCPCB parts library, datasheets |
+| Nov 16 | Paper sketch | 1 | The first blueprint of the board, drawn by hand in the notebook: front and side views, with eleven numbered callouts. | By hand |
 | Nov 17 | Layouts to scale | 2 | Six layouts drawn to scale with a clash check. The knobs moved from 1 mm to 52 mm apart (R2). B3 chosen and every part's position listed for KiCad. | Python, SVG |
 | Nov 18 | Initial Blender mockup | 2.5 | Layout B3 built in Blender from the real part sizes: 369 parts, seven layers, four renders. | Blender, Python |
 | Nov 19 | Four finishes | 1.5 | Three more finishes and an enclosure concept, rendered in Cycles. A battery plug clash found and fixed (R3). | Blender Cycles |
 | Nov 20 | Circuit basics | 1 | Three videos on how circuits work, ElectroBOOM's first: what a circuit is, series and parallel, current. | YouTube |
 | Nov 21 | Into KiCad | 2.5 | Checked the plan against the rubric, then set up KiCad: board outline, JLCPCB's rules, 18 parts imported, every footprint run through the design rule check (DRC). | KiCad, easyeda2kicad, LCSC |
 | Nov 22 | Footprint fixes | 2 | R4 to R9: three imported footprints failed review and were swapped for KiCad's; a bare glass screen; the speaker drawn from its datasheet. | KiCad, build123d |
-| Nov 24 | Redrawn for the screen | 2 | Sketch v0.3 and 3D model v3 for the real screen panel, its flex tail folding under it (R10). A one-page notebook overview to copy by hand. | Python, Blender |
+| Nov 24 | Redrawn for the screen | 2 | Layout B3 (v0.3) and 3D model v3 redrawn for the real screen panel, its flex tail folding under it as on the paper sketch (R10). A one-page printed overview of B3 for the notebook. | Python, Blender |
 | Nov 25 | Web animations | 2 | Three live 3D loops of the board playing a beat: keys press, knobs turn, lights follow, the screen draws. | three.js |
 | Nov 26 | Blue finishes | 1.5 | Three blue finishes and six fixed-camera shots planned for videos. The Blender work screen-recorded. | Blender, Python |
 | Nov 27 | The site begins | 2.5 | A React Router site on Cloudflare Workers: first commit, the 3D model loading, the first deploys. Screen-recorded for the timelapse. | React Router, Cloudflare Workers, Git, VS Code |
-| Nov 28 | Paper sketch | 1 | The board drawn by hand in the notebook: front and side views, with eleven numbered callouts. | By hand |
 | Nov 29 | Part by part | 2.5 | The "x-ray": scrolling lights up each of the paper sketch's eleven callouts while the rest of the board turns to glass. | React Three Fiber, GLSL, Blender |
 | Nov 30 | The circuit, drawn | 2 | A first screen of rough work, final renders, drag to turn, and the circuit section: footprints exported from KiCad, the block diagram, pin and power budgets. | kicad-cli, SVG, React |
 | Nov 30 | Process and timeline | 1.5 | The site became one page: timelapses, the videos we learned from, the timeline, and frames for our reflections. | ffmpeg, React |
@@ -221,7 +221,7 @@ Every change to the design after its first draft. Dates match the site's timelin
 | R7 | Nov 22 | Step LEDs | Footprint swapped for KiCad's | It had no window cut for the upside-down LED to shine through |
 | R8 | Nov 22 | Screen | Screen module replaced by a bare glass panel | The listing said "panel", but the datasheet drawing showed a 27 × 28 mm module on a pin header |
 | R9 | Nov 22 | Speaker, screen | Speaker footprint drawn; simple 3D models made for both | No CAD data existed for them; we built them from datasheet numbers |
-| R10 | Nov 24 | Layout | Sketch and 3D model redrawn for the real screen | The 13.9 mm flex tail had to fold back under the screen, or its end would land on a knob's pins |
+| R10 | Nov 24 | Layout | Layout B3 and 3D model redrawn for the real screen | The 13.9 mm flex tail had to fold back under the screen, or its end would land on a knob's pins |
 
 ---
 

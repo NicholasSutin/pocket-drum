@@ -58,7 +58,7 @@ kind: Decision
 date: Nov 22 to 24
 status: done
 
-The screen we listed turned out to be a 27 x 28 mm module on a pin header, not a bare panel. We switched to a bare 1.3 mm glass panel and then redrew the sketch and the 3D model around it. That cost us about ten small parts the module had built in, and one more chip pin.
+The screen we listed turned out to be a 27 x 28 mm module on a pin header, not a bare panel. We switched to a bare 1.3 mm glass panel and then redrew layout B3 and the 3D model around it. That cost us about ten small parts the module had built in, and one more chip pin.
 
 I think it was worth it. The panel sits flush and looks like the design instead of a screen stuck on a header. Lesson: don't trust the listing title to tell you what you're getting. Check the drawing in the datasheet before you order.
 

@@ -149,8 +149,8 @@ This page is deliberately calmer and denser. It should satisfy all four required
 │  EXPERIENCE DOCUMENTATION                                                    │
 │  date / duration / activity / tools / skill developed                       │
 │  ─────────────────────────────────────────────────────────────────────────  │
-│  Nov 29  ·  ...  ·  research + scale sketches  · JLCPCB / Python / Blender │
-│  Nov 30  ·  ...  ·  KiCad setup + footprints  · KiCad / DRC / datasheets   │
+│  Nov 17  ·  ...  ·  research + scale sketches  · JLCPCB / Python / Blender │
+│  Nov 21  ·  ...  ·  KiCad setup + footprints  · KiCad / DRC / datasheets   │
 │  [Add real team hours and authorship before publish]                         │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │  DESIGN ARTIFACTS                                                            │

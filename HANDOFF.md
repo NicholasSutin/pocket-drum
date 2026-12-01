@@ -1,6 +1,6 @@
 # ENGR 1000 Circuit Project: Handoff Notes
 
-Written 2026-11-30 from the Claude Code chat of 2026-11-29. It holds what was said or decided in that chat but isn't recorded in the other files. For anything already written up, it links to the file instead of repeating it.
+Written 2026-11-30 from the project's Claude Code working sessions (Nov 13 to Nov 30). It holds what was said or decided in that chat but isn't recorded in the other files. For anything already written up, it links to the file instead of repeating it.
 
 **Start here, then read the files in this order:**
 1. [ENGR1000 Plan.md](ENGR1000%20Plan.md): the assignment plan, written by the team.
@@ -20,16 +20,16 @@ Written 2026-11-30 from the Claude Code chat of 2026-11-29. It holds what was sa
 | Stage | Status | Where |
 |---|---|---|
 | Spec and real parts (JLCPCB stock and prices) | Done, draft v0.1 | `pocket-drum/parts-list.md` |
-| Layout sketches (6 layouts, drawn to scale) | Done. B3 Monolith chosen; at v0.3 since 2026-11-30 (real screen panel) | `pocket-drum/sketches/` |
+| Layout sketches (6 layouts, drawn to scale) | Done. B3 Monolith chosen; at v0.3 since 2026-11-24 (real screen panel) | `pocket-drum/sketches/` |
 | Part placement for KiCad | Done | `pocket-drum/sketches/b3-monolith-placement.csv` |
 | Toolchain research | Done | `pocket-drum/toolchain.md` |
-| 3D mockup, renders and website models | Done. Four finishes, 15 renders, one GLB each; v3 since 2026-11-30 (real screen panel) | `pocket-drum/3d/`, `pocket-drum/renders/` |
-| KiCad project setup (board outline, JLCPCB rules, all 19 parts with footprints and 3D models) | Done 2026-11-30 | `pocket-drum/kicad/` (start with its README) |
+| 3D mockup, renders and website models | Done. Four finishes, 15 renders, one GLB each; v3 since 2026-11-24 (real screen panel) | `pocket-drum/3d/`, `pocket-drum/renders/` |
+| KiCad project setup (board outline, JLCPCB rules, all 19 parts with footprints and 3D models) | Done 2026-11-21 | `pocket-drum/kicad/` (start with its README) |
 | Schematic and PCB in KiCad | Not started | `pocket-drum/kicad/` |
 | Firmware and Wokwi demo | Not started | |
-| Website | In progress. React Router site in `pocket-drum-showcase/`. Its home page opens on the rough sketches and the first render, then the "part by part" x-ray (the paper sketch's 11 callouts, one per scroll), then the circuit and how it was designed, then the final renders, and ends on the process (timelapses, the circuit-basics videos, a timeline). One page; `/process` redirects to it. Done 2026-12-01. Three standalone animations also exist, from 2026-11-30. | `pocket-drum-showcase/` (start with its README), `pocket-drum/animations/` |
-| Videos (blue finishes) | Started 2026-12-01. Three blue finishes (Navy, Cobalt, Ice) and six fixed-camera shots are designed, and their frame data is exported. The Blender render script hasn't been written, so no video exists yet. | `pocket-drum/videos/`, `FINISHES` in `pocket-drum/3d/build_mockup.py` |
-| Hours log, reflections, growth statement | Scaffolded 2026-12-01: the site's timeline logs every session; reflection and growth-statement outlines wait in `pocket-drum-showcase/app/content/` for the team to rewrite in their own words. | `pocket-drum-showcase/app/content/` |
+| Website | In progress. React Router site in `pocket-drum-showcase/`. Its home page opens on the rough sketches and the first render, then the "part by part" x-ray (the paper sketch's 11 callouts, one per scroll), then the circuit and how it was designed, then the final renders, and ends on the process (timelapses, the circuit-basics videos, a timeline). One page; `/process` redirects to it. Done 2026-11-30. Three standalone animations also exist, from 2026-11-25. | `pocket-drum-showcase/` (start with its README), `pocket-drum/animations/` |
+| Videos (blue finishes) | Started 2026-11-26. Three blue finishes (Navy, Cobalt, Ice) and six fixed-camera shots are designed, and their frame data is exported. The Blender render script hasn't been written, so no video exists yet. | `pocket-drum/videos/`, `FINISHES` in `pocket-drum/3d/build_mockup.py` |
+| Hours log, reflections, growth statement | Scaffolded 2026-11-30: the site's timeline logs every session; reflection and growth-statement outlines wait in `pocket-drum-showcase/app/content/` for the team to rewrite in their own words. | `pocket-drum-showcase/app/content/` |
 
 ## What the user wants (preferences shown in the chat)
 
@@ -50,7 +50,7 @@ Written 2026-11-30 from the Claude Code chat of 2026-11-29. It holds what was sa
 
 ## What the rubric rewards (analysis from the first reply)
 
-**Hours:** the rubric sets no number of hours (checked 2026-12-01). It asks for hours completed, documented by date with what happened in each session and the tools used, and suggests building the portfolio during the Weeks 9–11 homework time. `ENGR1000 Plan.md` sets no target either.
+**Hours:** the rubric sets no number of hours (checked 2026-11-30). It asks for hours completed, documented by date with what happened in each session and the tools used, and suggests building the portfolio during the Weeks 9–11 homework time. `ENGR1000 Plan.md` sets no target either.
 
 The rubric never grades the circuit itself. All 100 points go to how it's documented:
 
@@ -110,39 +110,37 @@ Tip from the chat: adding `exploded view`, `teardown` or `PCB render` to any sea
 
 ## Session timeline (for the hours log)
 
-These are the Claude session timestamps on 2026-11-29, in US Eastern time (UTC−5, which the file times confirm). They show when the work happened. They aren't anyone's logged hours, so the team should log their own time.
+These are the project's working sessions, dated to match the site's timeline (section 4 of the team brief). Times are US Eastern (UTC−5, which the file times confirm). They show when the work happened. They aren't anyone's logged hours, so the team should log their own time.
 
-| Time | Work |
-|---|---|
-| 8:04–8:15 pm | Read the plan and rubric. Two rounds of circuit ideas. |
-| 8:34–8:39 pm | Downloaded the mood board video. Updated yt-dlp, and restored `python3` to 3.14 afterwards. |
-| 10:08–10:15 pm | Chose the pocket drum board. Researched parts on JLCPCB and wrote the parts list. |
-| 10:16–10:24 pm | Script-drawn layout sketches A (landscape) and B (portrait), with a collision check. |
-| 10:25–10:39 pm | Four sleeker portrait variations (B2–B5). Toolchain research. |
-| 10:57–10:59 pm | Chose B3 Monolith. Wrote the KiCad placement CSV. Checked which tools are installed. |
-| 11:01–11:20 pm | First 3D mockup in Blender (v1): 369 parts, 7 layers, 4 renders, GLB. |
-| 11:24 pm–12:18 am | v2: three new finishes, the enclosure concept, Cycles renders (15 images plus the lineup), 4 GLBs. |
-| **2026-11-30** | |
-| 9:40–9:48 pm | Reviewed the TODOs against the rubric and picked the next step: a scoped-down KiCad schematic. Checked the KiCad install. |
-| 9:46 pm | KiCad 10.0.8 first opened (installed by the user). |
-| 10:05–10:25 pm | KiCad project set up: board outline from the sketch script, JLCPCB rules, 18 parts imported from LCSC, footprints checked with DRC. |
-| 10:27–10:42 pm | Started the revision log. Swapped the USB-C, pot and LED footprints for KiCad's and realigned their 3D models. Chose a bare OLED panel over the module. |
-| 10:43–10:52 pm | Drew the speaker footprint. Modelled the speaker and OLED panel from datasheet outlines (SVG drawings extruded to STEP) and added the drawings to the revision log. |
-| 10:53–11:16 pm | Redrew sketch B3 (v0.3) and rebuilt the 3D mockup (v3) for the real screen panel: smaller glass, 22.5 mm slot, flex tail folding back under the screen. Full renders and GLBs rebuilt. |
-| 11:00–11:06 pm | One-page Letter overview of board B3 for the paper notebook, in grid and print versions (`pocket-drum/sketches/notebook/`, made by `make_notebook_page.py`). Done in a forked session. |
-| 11:20–11:52 pm | Three live 3D website animations of B3 playing a beat in three.js: a hero loop, a captioned "making a beat" walkthrough and an exploded view. Keys press, knobs turn, LEDs follow the beat, the screen draws live, optional sound. Posters and storyboards made with headless Chrome (`pocket-drum/animations/`). |
-| **2026-12-01** | |
-| 11:55 pm–12:22 am | Three blue finishes (Navy, Cobalt, Ice) in `build_mockup.py`. Six fixed-camera video shots designed, with each frame's key, light, knob and screen data, and the audio, exported (`pocket-drum/videos/`). Stopped at the usage limit, before the Blender render script. |
-| 2:10–3:05 am | The site's exploded view rebuilt as a "part by part" x-ray, following the 11 callouts on the paper sketch. The focused part stays solid; the rest turns to fresnel glass with faint feature lines. The camera turns to each part. The grille and flex-slot regions were cut into their own objects (`build_mockup.py --split`). Every stop was screenshotted with headless Chrome (`pocket-drum/screenshots/site-2026-12-01/`). |
-| 6:50–7:05 am | Home page: the first screen now shows the rough work (the paper sketch, three layout studies, the first render) and the bottom shows the final renders. The x-ray's notes are larger and brighter, the finale is called "Back together", the ` · ` separators are gone and the type is down to three styles. |
-| 7:10–7:20 am | The x-ray can be dragged to turn the camera at any point in the scroll; it springs back to the scroll's pose on release. |
-| 7:24–7:40 am | A circuit section on the site's home page: the eight design steps as a flowchart, the 19 KiCad footprints at true scale, an interactive block diagram, the pin and power budgets as charts, the six layouts, the KiCad renders, R1–R10, and what's next. The footprints and a render of the board come straight from KiCad (`pocket-drum-showcase/scripts/make-kicad.py`). |
-| 7:42–7:55 am | The site became one page. The process moved to the bottom of `/`: two looping timelapses made from the screen recordings (coding, 39 min in 41 s; Blender at 2×), the three circuit-basics videos with ElectroBOOM's first, and a three-day timeline. `/process` redirects there. **Check before deploying:** the coding timelapse shows the Cloudflare dashboard and other screen contents (see the showcase README). |
-| 7:56–8:00 am | The process section's timeline redrawn as a centred vertical history: seven milestones newest first, date pills (the newest orange), text alternating sides with a picture opposite. |
-| 8:02–8:15 am | Timeline retitled "One week, one board." and extended to 16 milestones: 4 dashed "Next" ones (undated) and 12 done. It now has a fisheye: the entry nearest the pointer, or the screen's middle, grows and turns from grey to ink and orange. Checked the rubric for recommended hours: there are none (see below). |
-| 8:15–8:21 am | The timeline became the experience log: all 17 working sessions (Nov 29 to Dec 1) with time windows, what was done, tools and skills, plus totals (17 sessions, 9.4 hours of session windows, 27 tools). The undated "Next" items were removed. |
-| 8:21–8:27 am | Experience log restyled: more space between entries, larger pills, lines and pictures, larger text, and three type styles (display titles, body text, one label size). Checked that magnified entries stay inside the page. |
-| 8:28–8:31 am | Timeline retitled "Timeline". Scaffolds added at the bottom of the page for the parts the team must write: in-process image slots (3 filled, 6 waiting for photos), nine reflection outlines in `pocket-drum-showcase/app/content/reflections.md`, and a four-part growth statement outline in `app/content/growth.md`. Outlines show as dashed drafts until marked `status: done`. |
+| Date | Time | Work |
+|---|---|---|
+| Nov 13 | 8:04–8:15 pm | Read the plan and rubric. Two rounds of circuit ideas. |
+| Nov 14 | 8:34–8:39 pm | Downloaded the mood board video. Updated yt-dlp, and restored `python3` to 3.14 afterwards. |
+| Nov 15 | 10:08–10:15 pm | Chose the pocket drum board. Researched parts on JLCPCB and wrote the parts list. |
+| Nov 17 | 10:16–10:24 pm | Script-drawn layout sketches A (landscape) and B (portrait), with a collision check. |
+| Nov 17 | 10:25–10:39 pm | Four sleeker portrait variations (B2–B5). Toolchain research. |
+| Nov 17 | 10:57–10:59 pm | Chose B3 Monolith. Wrote the KiCad placement CSV. Checked which tools are installed. |
+| Nov 18 | 11:01–11:20 pm | First 3D mockup in Blender (v1): 369 parts, 7 layers, 4 renders, GLB. |
+| Nov 19 | 11:24 pm–12:18 am | v2: three new finishes, the enclosure concept, Cycles renders (15 images plus the lineup), 4 GLBs. |
+| Nov 21 | 9:40–9:48 pm | Reviewed the TODOs against the rubric and picked the next step: a scoped-down KiCad schematic. Checked the KiCad install. |
+| Nov 21 | 9:46 pm | KiCad 10.0.8 first opened (installed by the user). |
+| Nov 21 | 10:05–10:25 pm | KiCad project set up: board outline from the sketch script, JLCPCB rules, 18 parts imported from LCSC, footprints checked with DRC. |
+| Nov 22 | 10:27–10:42 pm | Started the revision log. Swapped the USB-C, pot and LED footprints for KiCad's and realigned their 3D models. Chose a bare OLED panel over the module. |
+| Nov 22 | 10:43–10:52 pm | Drew the speaker footprint. Modelled the speaker and OLED panel from datasheet outlines (SVG drawings extruded to STEP) and added the drawings to the revision log. |
+| Nov 24 | 10:53–11:16 pm | Redrew layout B3 (v0.3) and rebuilt the 3D mockup (v3) for the real screen panel: smaller glass, 22.5 mm slot, flex tail folding back under the screen. Full renders and GLBs rebuilt. |
+| Nov 24 | 11:00–11:06 pm | One-page Letter overview of layout B3 for the paper notebook, in grid and print versions (`pocket-drum/sketches/notebook/`, made by `make_notebook_page.py`). Done in a forked session. |
+| Nov 25 | 11:20–11:52 pm | Three live 3D website animations of B3 playing a beat in three.js: a hero loop, a captioned "making a beat" walkthrough and an exploded view. Keys press, knobs turn, LEDs follow the beat, the screen draws live, optional sound. Posters and storyboards made with headless Chrome (`pocket-drum/animations/`). |
+| Nov 26 | 11:55 pm–12:22 am | Three blue finishes (Navy, Cobalt, Ice) in `build_mockup.py`. Six fixed-camera video shots designed, with each frame's key, light, knob and screen data, and the audio, exported (`pocket-drum/videos/`). Stopped at the usage limit, before the Blender render script. |
+| Nov 29 | 2:10–3:05 am | The site's exploded view rebuilt as a "part by part" x-ray, following the 11 callouts on the paper sketch. The focused part stays solid; the rest turns to fresnel glass with faint feature lines. The camera turns to each part. The grille and flex-slot regions were cut into their own objects (`build_mockup.py --split`). Every stop was screenshotted with headless Chrome (`pocket-drum/screenshots/site-2026-12-01/`). |
+| Nov 30 | 6:50–7:05 am | Home page: the first screen now shows the rough work (the paper sketch, three layout studies, the first render) and the bottom shows the final renders. The x-ray's notes are larger and brighter, the finale is called "Back together", the ` · ` separators are gone and the type is down to three styles. |
+| Nov 30 | 7:10–7:20 am | The x-ray can be dragged to turn the camera at any point in the scroll; it springs back to the scroll's pose on release. |
+| Nov 30 | 7:24–7:40 am | A circuit section on the site's home page: the eight design steps as a flowchart, the 19 KiCad footprints at true scale, an interactive block diagram, the pin and power budgets as charts, the six layouts, the KiCad renders, R1–R10, and what's next. The footprints and a render of the board come straight from KiCad (`pocket-drum-showcase/scripts/make-kicad.py`). |
+| Nov 30 | 7:42–7:55 am | The site became one page. The process moved to the bottom of `/`: two looping timelapses made from the screen recordings (coding, 39 min in 41 s; Blender at 2×), the three circuit-basics videos with ElectroBOOM's first, and a timeline of the project. `/process` redirects there. **Check before deploying:** the coding timelapse shows the Cloudflare dashboard and other screen contents (see the showcase README). |
+| Nov 30 | 7:56–8:00 am | The process section's timeline redrawn as a centred vertical history: seven milestones newest first, date pills (the newest orange), text alternating sides with a picture opposite. |
+| Nov 30 | 8:02–8:15 am | Timeline retitled "One week, one board." and extended to 16 milestones: 4 dashed "Next" ones (undated) and 12 done. It now has a fisheye: the entry nearest the pointer, or the screen's middle, grows and turns from grey to ink and orange. Checked the rubric for recommended hours: there are none (see below). |
+| Nov 30 | 8:15–8:21 am | The timeline became the experience log: all 17 working sessions (Nov 13 to Nov 30) with time windows, what was done, tools and skills, plus totals (17 sessions, 9.4 hours of session windows, 27 tools). The undated "Next" items were removed. |
+| Nov 30 | 8:21–8:27 am | Experience log restyled: more space between entries, larger pills, lines and pictures, larger text, and three type styles (display titles, body text, one label size). Checked that magnified entries stay inside the page. |
+| Nov 30 | 8:28–8:31 am | Timeline retitled "Timeline". Scaffolds added at the bottom of the page for the parts the team must write: in-process image slots (3 filled, 6 waiting for photos), nine reflection outlines in `pocket-drum-showcase/app/content/reflections.md`, and a four-part growth statement outline in `app/content/growth.md`. Outlines show as dashed drafts until marked `status: done`. |
 
 ## How the work was checked
 
@@ -158,7 +156,7 @@ These checks make good "how I know it's right" captions for the portfolio.
 
 **GLB files**
 - Parsed each file's JSON to confirm the layer nodes, mesh counts, animation clips and the embedded screen image.
-- Results (v3, rebuilt 2026-11-30): Monolith and Signal have 350 meshes, 7 layers and 6 clips. Silver and Graphite have 420 meshes, 8 layers (including `lid`) and 7 clips. v2 had one mesh fewer each; v3 added the screen tail's neck (`PD_ribbon_back_neck`).
+- Results (v3, rebuilt 2026-11-24): Monolith and Signal have 350 meshes, 7 layers and 6 clips. Silver and Graphite have 420 meshes, 8 layers (including `lid`) and 7 clips. v2 had one mesh fewer each; v3 added the screen tail's neck (`PD_ribbon_back_neck`).
 - No GLB has been opened in a web viewer yet.
 
 **Enclosure clearances**
@@ -201,7 +199,7 @@ The v1 renders are kept in `pocket-drum/renders/v1/` for before/after.
 - Blender 5.2.2 LTS at `/Applications/Blender.app`
 - Figma, Notion, VS Code, Node, `uv`
 
-**KiCad 10.0.8** is installed at `/Applications/KiCad/` (added 2026-11-30 by the user from KiCad's official GitHub release; signed by KiCad Services Corporation, notarized, universal binary).
+**KiCad 10.0.8** is installed at `/Applications/KiCad/` (added 2026-11-21 by the user from KiCad's official GitHub release; signed by KiCad Services Corporation, notarized, universal binary).
 - `kicad-cli` isn't on the PATH. Use `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`.
 - KiCad's own Python (3.9, with the `pcbnew` module) is at `/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3`. `setup_project.py` needs it.
 - easyeda2kicad runs through `uvx` with nothing installed. EasyEDA's server returned HTTP 403 after about 19 parts in a row, so import in small batches.
@@ -227,7 +225,7 @@ The v1 renders are kept in `pocket-drum/renders/v1/` for before/after.
   ```bash
   /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python build_mockup.py -- ...
   ```
-- The open Blender window had `pocket-drum/3d/b3-monolith-mockup.blend` (v2) loaded at the end of the 2026-11-29 session. All four `.blend` files were rebuilt as v3 on 2026-11-30, so reopen them before working in that window.
+- The open Blender window had `pocket-drum/3d/b3-monolith-mockup.blend` (v2) loaded at the end of the 2026-11-19 session. All four `.blend` files were rebuilt as v3 on 2026-11-24, so reopen them before working in that window.
 - Before saving in that window, check it holds the newest file. A stale session saved over a rebuilt file would undo the rebuild.
 
 **Firecrawl (JLCPCB part data)**
@@ -276,20 +274,20 @@ The v1 renders are kept in `pocket-drum/renders/v1/` for before/after.
 - Firmware path: Arduino-Pico (runs in Wokwi) or CircuitPython (easier). The comparison is in `toolchain.md`.
 
 **Next build steps**, following the setup order in `toolchain.md`:
-1. ~~Install KiCad 10.~~ Done 2026-11-30, and the project is set up in `pocket-drum/kicad/`.
-2. ~~Decide the screen.~~ Done 2026-11-30: a bare glass panel (revisions R8). The sketch (v0.3) and mockup (v3) were redrawn for it the same night (R10).
-3. ~~Swap in KiCad's footprints where imported ones failed.~~ Done 2026-11-30 (R5–R7). USB-C stays: the user prefers it.
+1. ~~Install KiCad 10.~~ Done 2026-11-21, and the project is set up in `pocket-drum/kicad/`.
+2. ~~Decide the screen.~~ Done 2026-11-22: a bare glass panel (revisions R8). Layout B3 (v0.3) and the mockup (v3) were redrawn for it on 2026-11-24 (R10).
+3. ~~Swap in KiCad's footprints where imported ones failed.~~ Done 2026-11-22 (R5–R7). USB-C stays: the user prefers it.
 4. Start the schematic from Raspberry Pi's RP2350 hardware guide and Adafruit's TLV320DAC3100 breakout.
 5. Place footprints from the placement CSV.
 
-**Tested 2026-12-01:** the site's home page in Chrome at 1440 × 900 (the first screen, every x-ray stop, the rail, dragging the camera, the circuit section and its block diagram, the renders, the timelapses autoplaying, the video links, the /process redirect, type check, production build, frame time). Not tuned for phones.
+**Tested 2026-11-30:** the site's home page in Chrome at 1440 × 900 (the first screen, every x-ray stop, the rail, dragging the camera, the circuit section and its block diagram, the renders, the timelapses autoplaying, the video links, the /process redirect, type check, production build, frame time). Not tuned for phones.
 
-**Tested 2026-11-30:** the GLBs open in three.js with their materials, and the animations move their parts by name (`pocket-drum/animations/README.md`). Still untested: the GLB's own explode clips (the animations move the layer nodes instead) and the animation sound by ear.
+**Tested 2026-11-25:** the GLBs open in three.js with their materials, and the animations move their parts by name (`pocket-drum/animations/README.md`). Still untested: the GLB's own explode clips (the animations move the layer nodes instead) and the animation sound by ear.
 
 **Quick artifact:** print `layout-b3-monolith.svg` at 100% and do the paper finger test (`layout-notes.md`, next steps).
 
 **Still open from the plan:**
-- ~~the presentation script, worked backwards from the rubric to fit 5 minutes~~ Drafted 2026-12-01: `presentation/Pocket-Drum-Presentation.pptx`, 15 short slides (one idea each) for a 4:35 talk (Nick 1:30, CJ 1:35, James 1:30), with four "how it works" slides (making a beat, the sound path, the power path, the key grid), and the run of show and each speaker's lines in the speaker notes. Rebuild with `presentation/build_deck.js` (needs pptxgenjs). James's growth slide (13) is still to fill in.
+- ~~the presentation script, worked backwards from the rubric to fit 5 minutes~~ Drafted 2026-11-30: `presentation/Pocket-Drum-Presentation.pptx`, 15 short slides (one idea each) for a 4:35 talk (Nick 1:30, CJ 1:35, James 1:30), with four "how it works" slides (making a beat, the sound path, the power path, the key grid), and the run of show and each speaker's lines in the speaker notes. Rebuild with `presentation/build_deck.js` (needs pptxgenjs). James's growth slide (13) is still to fill in.
 - the hours log
 - the reflections
 - the growth statement

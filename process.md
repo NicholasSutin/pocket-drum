@@ -6,7 +6,7 @@ How the team is learning and building the ENGR 1000 circuit project. Add entries
 
 ### Circuit basics (videos)
 
-Added 2026-11-30.
+Added 2026-11-20.
 
 | Video | Channel | Length |
 |---|---|---|

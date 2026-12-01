@@ -135,7 +135,7 @@ export const REVISIONS: readonly Revision[] = [
   { n: 7, title: "LED footprint swapped: no light window", area: "LEDs" },
   { n: 8, title: "Screen: module to bare glass panel", area: "Screen", open: true },
   { n: 9, title: "Speaker footprint and 3D models drawn", area: "Speaker" },
-  { n: 10, title: "Sketch and mockup redrawn for the real screen", area: "Layout" },
+  { n: 10, title: "Layout B3 and mockup redrawn for the real screen", area: "Layout" },
 ];
 
 /* ── Parts at true scale ────────────────────────────────────────── */

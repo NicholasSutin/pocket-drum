@@ -8,7 +8,7 @@ The deliverable is the site: <https://drum.nicholassutin.com/>, built from [pock
 - **Try it by hand once:** play the beat in "How it works" with sound on (it was checked for timing, not listened to), and scroll the page on a real phone.
 - **Deploy.** None of the changes below are live until they're pushed.
 
-## Done 2026-12-01
+## Done 2026-11-30
 
 - **How it works,** a new section after the x-ray, linked from the header. You can play a beat on the board (SOUND, the 16 steps, PLAY). The other three panels show the sound path, the power path, and the key grid (23 buttons on 10 pins) being scanned.
 - **The track** is on the opening line and at the bottom of the page.

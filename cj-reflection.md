@@ -50,7 +50,7 @@ Here's roughly how it went:
 - **Nov 17:** We drew six layouts to scale and picked B3.
 - **Nov 20:** We learned circuit basics from ElectroBOOM. That's when series and parallel finally clicked for me.
 - **Nov 21 to 22:** Three imported footprints failed review, so we swapped them for KiCad's checked versions.
-- **Nov 22 to 24:** We switched from a screen module to a bare glass panel and redrew the sketch and 3D model around it.
+- **Nov 22 to 24:** We switched from a screen module to a bare glass panel and redrew the layout and 3D model around it.
 - **Nov 29:** We rebuilt the exploded view so the part in focus stays solid and everything else turns to glass.
 
 We only really disagreed once, about the screen, and we settled it by going with the cheaper panel that still fit the sketch. If I did it again, I'd check in more often, especially in the middle of the project.
