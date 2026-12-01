@@ -7,8 +7,8 @@ How to write one:
   - "## " starts a part. Keep the four parts below: they are what the rubric
     grades (where you started, how your view changed, links to coursework,
     skills to keep building and how).
-  - Under each "## ", the line "status: outline" shows the part as a dashed
-    draft with its prompts. Change it to "status: done" once it's your words.
+  - Under each "## ", the line "status: outline" puts an orange "Outline"
+    tag beside the part's heading. Change it to "status: done" once it's your words.
   - Blank lines split paragraphs. Lines starting with "- " become a list.
   - Copy the whole "# " block for each teammate.
 -->

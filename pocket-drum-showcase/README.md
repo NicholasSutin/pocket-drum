@@ -37,7 +37,7 @@ A sticky, scroll-driven 3D section. It walks through the eleven numbered callout
 | `app/components/three/ExplodedViewer.tsx` | Loads the GLB, sorts every object into its callout, builds the glass copies and feature lines, and moves the camera, layers and callouts from the scroll position. |
 | `app/components/three/ghostMaterial.ts` | The glass shader and the focus rim. |
 | `app/routes/home.tsx` | The tall section with the sticky stage, the text for each stop and the rail. Scroll position is kept in a ref, so React doesn't re-render while scrolling. |
-| `scripts/capture-stops.mjs` | Screenshots the first screen, every stop and the renders with headless Chrome (dev server running): `node scripts/capture-stops.mjs <out-dir>`. |
+| `scripts/capture-stops.mjs` | Screenshots the first screen, every stop and the renders with an automated browser (dev server running): `node scripts/capture-stops.mjs <out-dir>`. |
 
 **The model:** `public/models/b3-graphite.glb` is built with `build_mockup.py --split`, which cuts three regions into their own objects so they can be lit up alone: the speaker grille in the lid (`PD_lid_grille`) and in the board (`PD_board_grille`), and the board around the flex slot (`PD_board_slot`). The shape doesn't change. Rebuild it with:
 
@@ -101,7 +101,7 @@ How we made it, below everything else. Data in `app/data/process.ts`, markup in 
   - Made by `zsh scripts/make-timelapses.sh` from `../pocket-drum/videos/screen-recordings/` (needs ffmpeg).
   - **Before publishing:** the coding recording shows the whole screen: the Cloudflare dashboard (with the account ID in the address bar), the GitHub username, the terminal's user name and other chat titles. It's encoded at 1280 px so small text is hard to read. Only 17 frames were checked by eye, so watch it through once before deploying.
 - **Where we started:** the three circuit-basics videos from `../process.md`, ElectroBOOM's large. Thumbnails load from YouTube (`i.ytimg.com`), and each opens the video. Two lines tie series and parallel to this board's power path and 3.3 V rail.
-- **Timeline (`#timeline`), labelled "Experience documentation":** the rubric's experience documentation. Every working session, newest first, each with its date, time window and minutes, what was done, the tools and the skills, and a picture where one exists. Above it: totals (sessions, hours, tools), every tool as a chip, and a line saying Claude Code assisted throughout.
+- **Timeline (`#timeline`), labelled "Experience documentation":** the rubric's experience documentation. Every working session, earliest first, each with its date, time window and minutes, what was done, the tools and the skills, and a picture where one exists. Above it: totals (sessions, hours, tools), every tool as a chip, and a line saying Claude Code assisted throughout.
   - **Fisheye:** each entry gets a weight `--m` (0 to 1) from its distance to the pointer, or to the middle of the screen when the pointer is elsewhere. The CSS scales the text by up to 16% and the pill by 25%, thickens the line, and blends grey into ink and orange by that weight. Reach: `FISHEYE` (340 px) in `ProcessSection.tsx`. The text column is capped at 25.5rem so a magnified entry stays inside the page at 1440 px. Reduced motion holds a fixed middle state.
   - **Type:** three styles only: display for the heading, totals and entry titles; body for what was done; one label size (`--tl`, 0.84rem) for dates, times, tools and skills.
   - Sessions are `SESSIONS` in `app/data/process.ts`, from the session timeline in `../HANDOFF.md` and the files' dates. The minutes are the length of each window, not anyone's logged hours: replace or add to them with the team's own time. Add a session there whenever the team works.
@@ -109,8 +109,9 @@ How we made it, below everything else. Data in `app/data/process.ts`, markup in 
 - **Reflections (`#reflections`) and Growth (`#growth`):** the team's own words, kept in Markdown so they're easy to write:
   - `app/content/reflections.md`: one `## ` entry each, with `kind:`, `date:` and `status:` lines. Nine outlines are there (decisions, a success, failures, team, lessons), each with the facts from the logs and questions to answer.
   - `app/content/growth.md`: one `# Name` statement per person, in the rubric's four parts.
-  - `status: outline` draws a part as a dashed draft card with an "Outline" tag, and the Reflections heading counts how many are left. Change it to `status: done` once it's in your own words. Blank lines split paragraphs; `- ` lines make a list. `app/content/parse.ts` reads them.
+  - Both show as plain text in one column: a heading per entry, then its paragraphs and lists. `status: outline` puts a small orange "Outline" tag beside the heading, and the Reflections heading counts how many are left. Change it to `status: done` once it's in your own words. Blank lines split paragraphs; `- ` lines make a list. `app/content/parse.ts` reads them.
   - **Don't generate these.** The rubric grades them on being candid and in the writer's own voice.
+- **Hours (`#hours`), labelled "Time log":** the last block on the page, a Date / Activity / Hours table with a total. Rows are `HOURS` in `app/data/process.ts`, one per timeline session to start, every `hours: null`. Put the team's own number in each (`hours: 1.5`). A null draws a dashed blank, the heading counts how many are left, and the total adds up the filled ones. Rows can be renamed, merged or added; they don't have to match the timeline.
 
 ## Agent handoff
 

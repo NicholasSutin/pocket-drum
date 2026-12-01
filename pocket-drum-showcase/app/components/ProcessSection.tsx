@@ -42,13 +42,14 @@ export function ProcessSection() {
     <InProcessImages />
     <ReflectionEntries />
     <GrowthStatements />
+    <HoursTable />
 
     <p className="label page-end">Pocket Drum, ENGR 1000, November 2026</p>
   </section>;
 }
 
 /**
- * The timeline, newest first. One entry at a time is in focus: the one whose
+ * The timeline, earliest first. One entry at a time is in focus: the one whose
  * middle is nearest the middle of the screen (50vh). It gets the class "on",
  * and the CSS grows it and turns it from grey to ink and orange.
  */
@@ -99,32 +100,39 @@ function History() {
         <div className="h-text">
           <p className="h-title">{m.title}</p>
           <p className="h-did">{m.did}</p>
-          <p className="h-meta label"><b>Tools</b>{m.tools.join(", ")}</p>
+          {m.tools.length > 0 && <p className="h-meta label"><b>Tools</b>{m.tools.join(", ")}</p>}
           <p className="h-meta label"><b>Skills</b>{m.skills}</p>
         </div>
         {m.img ? <figure className="h-pic"><img src={m.img} alt={m.alt ?? ""} loading="lazy" referrerPolicy="no-referrer" /></figure> : null}
       </li>)}
     </ol>
-    <HoursTable />
   </section>;
 }
 
-/** Hours spent, from HOURS in app/data/process.ts. Blank rows until it's filled in. */
-const BLANK_ROWS = 5;
+/**
+ * The hours log at the bottom of the page, from HOURS in app/data/process.ts.
+ * A row whose hours are still null is drawn with a dashed blank, like the
+ * other scaffolds; the count of blanks shows in orange until they're all in.
+ */
 function HoursTable() {
-  const total = HOURS.reduce((a, r) => a + r.hours, 0);
-  const blanks = Math.max(0, BLANK_ROWS - HOURS.length);
-  return <div className="hours">
-    <h4 id="hours-title">Hours spent</h4>
-    <table aria-labelledby="hours-title">
+  const left = HOURS.filter((r) => r.hours == null).length;
+  const total = +HOURS.reduce((a, r) => a + (r.hours ?? 0), 0).toFixed(2);
+  return <section id="hours" className="p-block" aria-labelledby="hours-title">
+    <header className="p-head">
+      <p className="label">Time log</p>
+      <h3 id="hours-title">Hours</h3>
+      {left ? <p className="label draft-count">{left} of {HOURS.length} still blank</p> : null}
+    </header>
+    <table className="hours" aria-labelledby="hours-title">
       <thead><tr><th scope="col" className="label">Date</th><th scope="col" className="label">Activity</th><th scope="col" className="label">Hours</th></tr></thead>
       <tbody>
-        {HOURS.map((r, i) => <tr key={i}><td>{r.date}</td><td>{r.activity}</td><td>{r.hours}</td></tr>)}
-        {Array.from({ length: blanks }, (_, i) => <tr key={`blank-${i}`} className="blank"><td /><td /><td /></tr>)}
+        {HOURS.map((r, i) => <tr key={i} className={r.hours == null ? "blank" : undefined}>
+          <td className="label">{r.date}</td><td>{r.activity}</td><td>{r.hours ?? ""}</td>
+        </tr>)}
       </tbody>
-      <tfoot><tr><th scope="row" colSpan={2} className="label">Total</th><td>{HOURS.length ? total : ""}</td></tr></tfoot>
+      <tfoot><tr><th scope="row" colSpan={2} className="label">Total</th><td>{left < HOURS.length ? total : ""}</td></tr></tfoot>
     </table>
-  </div>;
+  </section>;
 }
 
 /** A YouTube thumbnail that opens the video. */

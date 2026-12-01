@@ -3,7 +3,7 @@
  *
  *   ## Title           a section (or "# Name" for a whole growth statement)
  *   kind: Success      settings, on the lines right under the title
- *   status: outline    "outline" draws it as a dashed draft, "done" as finished
+ *   status: outline    "outline" tags its heading Outline, "done" shows it plain
  *
  *   A paragraph.       blank lines split paragraphs
  *   - a list item      lines starting "- " become a list

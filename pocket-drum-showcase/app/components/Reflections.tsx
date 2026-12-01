@@ -6,8 +6,10 @@ import { IN_PROCESS } from "../data/gallery";
 /*
  * Three rubric components, scaffolded for the team to finish in their own
  * words. The text lives in app/content/*.md; the photos in
- * app/data/gallery.ts (IN_PROCESS). Anything still marked "status: outline"
- * is drawn as a dashed draft so it's obvious what's left to write.
+ * app/data/gallery.ts (IN_PROCESS). Reflections and Growth are plain text in
+ * one column: a heading per entry, then its paragraphs and lists. Anything
+ * still marked "status: outline" gets a small orange "Outline" tag beside its
+ * heading so it's obvious what's left to write.
  */
 
 const REFLECTIONS = sections(reflectionsMd);
@@ -36,10 +38,10 @@ export function ReflectionEntries() {
       <h3 id="reflections-title">Reflections</h3>
       {left ? <p className="label draft-count">{left} of {REFLECTIONS.length} still in outline</p> : null}
     </header>
-    <div className="reflections">
-      {REFLECTIONS.map((r) => <article key={r.title} className={`r-card${r.draft ? " draft" : ""}`}>
-        <p className="label r-meta"><b>{r.meta.kind}</b>{r.meta.date}{r.draft ? <i>Outline</i> : null}</p>
-        <h4>{r.title}</h4>
+    <div className="prose">
+      {REFLECTIONS.map((r) => <article key={r.title}>
+        <p className="label prose-meta">{[r.meta.kind, r.meta.date].filter(Boolean).join(" · ")}</p>
+        <h4>{r.title}<Tag draft={r.draft} /></h4>
         <Body blocks={r.body} />
       </article>)}
     </div>
@@ -52,18 +54,25 @@ export function GrowthStatements() {
       <p className="label">Engineering growth statement</p>
       <h3 id="growth-title">Growth</h3>
     </header>
-    {GROWTH.map((g) => <article key={g.name} className="growth">
-      <p className="growth-name">{g.name}</p>
-      <div className="growth-parts">{g.parts.map((part) => <Part key={part.title} part={part} />)}</div>
-    </article>)}
+    <div className="prose">
+      {GROWTH.map((g) => <article key={g.name}>
+        <h4>{g.name}</h4>
+        {g.parts.map((part) => <Part key={part.title} part={part} />)}
+      </article>)}
+    </div>
   </section>;
 }
 
 function Part({ part }: { part: Section }) {
-  return <section className={`g-part${part.draft ? " draft" : ""}`}>
-    <p className="label r-meta">{part.title}{part.draft ? <i>Outline</i> : null}</p>
+  return <section>
+    <h5>{part.title}<Tag draft={part.draft} /></h5>
     <Body blocks={part.body} />
   </section>;
+}
+
+/** The orange "Outline" tag beside a heading that's still in outline. */
+function Tag({ draft }: { draft: boolean }) {
+  return draft ? <span className="label prose-tag">Outline</span> : null;
 }
 
 function Body({ blocks }: { blocks: Block[] }) {

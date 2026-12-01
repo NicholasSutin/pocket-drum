@@ -8,7 +8,7 @@ export type Picture = { src: string; alt: string; label: string; width: number; 
 /** The first screen: rough work from before the model was settled. */
 export const PROCESS: readonly Picture[] = [
   { src: "/images/process/paper-sketch.webp", label: "Paper sketch", width: 1100, height: 759,
-    alt: "Pencil drawing of the board from the front and the right side, with eleven numbered callouts" },
+    alt: "Hand-drawn board from the front and the right side, with eleven numbered callouts" },
   { src: "/images/process/layout-b.webp", label: "Layout B", width: 560, height: 716,
     alt: "Early portrait layout drawing: screen and speaker on top, knobs, then a four by four grid of keys" },
   { src: "/images/process/layout-b3.webp", label: "Layout B3", width: 560, height: 716,

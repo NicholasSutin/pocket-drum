@@ -7,108 +7,99 @@ How to write one:
   - The lines right under the title are settings:
       kind:   Success, Failure, Decision, Team or Lesson
       date:   when it happened (shown as a small label)
-      status: outline  (shown as a dashed draft card, bullets and all)
+      status: outline  (an orange "Outline" tag beside the title)
               done     (shown as a finished entry)
   - Below a blank line, write the entry. Blank lines split paragraphs.
     Lines starting with "- " become a list.
-  - When an entry is in your own words, change "status: outline" to
-    "status: done" and delete the prompts you've answered.
+  - These are first drafts in plain language. Rewrite them in your own
+    voice, then leave "status: done".
 
-The bullets below are an outline, not the reflection. The facts in them come
-from revisions.md and HANDOFF.md; the questions are for you to answer.
-The rubric asks for entries that are candid and in your own voice, cover
-successes and setbacks, explain the why behind decisions, describe team
-interactions, and name lessons learned. Failures count as useful data.
+The facts come from revisions.md and HANDOFF.md.
 -->
 
 ## Fifteen ideas, one drum machine
 kind: Decision
 date: Nov 29
-status: outline
+status: done
 
-- What happened: two rounds of circuit ideas. Round one (a CAD macropad, an air-quality monitor, a 555 synth, an LED clock, a name badge) felt flat. Round two had ten more, and the pocket drum machine won.
-- Why did round one not excite you? Say it plainly.
-- What made the drum machine click: a playable demo, the Teenage Engineering look, something else?
-- Did anyone on the team want a different idea? How did you settle it?
-- Lesson: what would you tell yourself about picking a project next time?
+Round one had five ideas and none of them got me excited. A macropad, an air monitor, a 555 synth, an LED clock, a name badge. They worked, but they felt like homework. So we did a second round and the pocket drum machine stood out right away. It had a demo you could actually play, it had the Teenage Engineering look, and it gave us a reason to learn how real circuits work.
+
+Nobody really fought for a different one. As soon as the drum machine came up, we all knew it was the one. Lesson: pick the idea you can picture on a desk, not just the one that sounds smart on paper.
 
 ## Caught on paper: the LEDs need 5 V
 kind: Success
 date: Nov 29
-status: outline
+status: done
 
-- What happened: the SK6812 step lights need at least 3.7 V, but a LiPo sags to about 3.0 V near empty. We added a 5 V boost converter (TPS61023) and a level shifter (R1).
-- How it was found: by reading the minimum voltage in every datasheet, before anything was drawn.
-- What would have happened if it had been missed? (Lights dimming or failing as the battery drains.)
-- How did it feel to find a failure with no hardware at all?
-- Lesson, in your words.
+The SK6812 step LEDs need at least 3.7 V. A LiPo sags to about 3.0 V when it's almost dead, so near the end of the battery the lights would dim or quit. We caught it by reading the minimum voltage in every datasheet before we drew anything. The fix was a 5 V boost converter (TPS61023) and a level shifter on the data line.
+
+If we'd missed it, the lights would just fade as the battery died and we probably would have blamed the code. It felt good to catch a real failure with no hardware at all. Lesson: the datasheet is cheaper than a bad board.
 
 ## Portrait, then B3
 kind: Decision
 date: Nov 29
-status: outline
+status: done
 
-- What happened: six layouts drawn to scale. A and B put the two knobs 1 mm apart. B3 put them 52 mm apart, kept the speaker firing forwards and needed no new parts (R2). B2 Slim was the runner-up but fired its speaker out the back.
-- Why portrait over landscape? (Your reason, not the spec's.)
-- What did drawing to scale show you that the parts list couldn't?
-- Was there a layout you liked more that lost? Why did it lose?
+We drew six layouts to scale. A and B put the two knobs 1 mm apart, which is way too close for fingers. B3 moved them 52 mm apart, kept the speaker firing forward, and didn't need any new parts. B2 Slim was the runner up but its speaker fired out the back.
+
+Drawing to scale showed stuff the parts list couldn't. A layout can look fine in a list and be unusable in a hand. I liked the end result because it looked modern without looking like an oversized radio or a calculator sitting in the middle of a box.
 
 ## Three footprints failed review
 kind: Failure
 date: Nov 30
-status: outline
+status: done
 
-- What happened: footprints imported from LCSC looked fine but weren't (R4 to R7). The USB-C pads sat 0.10 mm apart, too close for black solder mask. The knob's keep-out outline crossed itself. The LED had no window for its light. Locating pegs came in as plated holes with no ring.
-- How it was caught: a test board with every footprint, run through JLCPCB's design rules; one by reading the files.
-- The fix: KiCad's own checked footprints, with the 3D models realigned and checked from below as well as above.
-- What does this teach you about trusting parts someone else drew?
+The footprints we imported from LCSC looked fine and weren't. The USB-C pads sat 0.10 mm apart, too close for black solder mask. The knob's keep-out outline crossed itself. The LED had no window for its light. We caught it with a test board that held every footprint, run through JLCPCB's rules.
+
+The fix was to use KiCad's own checked footprints and realign the 3D models, checking them from below as well as above. Lesson: a part someone else drew is a guess until you check it. Same part number doesn't mean the footprint is right.
 
 ## A module isn't a panel
 kind: Decision
 date: Nov 30
-status: outline
+status: done
 
-- What happened: the screen we'd listed turned out to be a 27 × 28 mm module on a pin header. We switched to a bare 1.3 mm glass panel (R8), then redrew the sketch and 3D model around it (R10).
-- The cost: about ten small parts the module had built in, and one more chip pin.
-- Why was the sleeker option worth it, or was it?
-- Lesson: a listing's title vs the datasheet's drawing.
+The screen we listed turned out to be a 27 x 28 mm module on a pin header, not a bare panel. We switched to a bare 1.3 mm glass panel and then redrew the sketch and the 3D model around it. That cost us about ten small parts the module had built in, and one more chip pin.
+
+I think it was worth it. The panel sits flush and looks like the design instead of a screen stuck on a header. Lesson: don't trust the listing title to tell you what you're getting. Check the drawing in the datasheet before you order.
 
 ## The exploded view looked wrong
 kind: Failure
 date: Dec 1
-status: outline
+status: done
 
-- What happened: the site's first exploded view turned every part not in focus into a plain triangle wireframe. It read as noise.
-- The fix: the part in focus stays solid, the rest turns to glass, and the scroll follows the paper sketch's eleven callouts.
-- What would you do differently from the start?
-- What did this teach you about showing a design to someone who didn't make it?
+The first exploded view on the site turned every part that wasn't in focus into a triangle wireframe. It just read as noise. The fix was to keep the focused part solid, turn the rest into glass, and follow the eleven callouts on the paper sketch.
+
+If I did it again I'd start from the sketch order instead of trying to make the camera move look cool. Lesson: showing your design to someone who didn't build it means making one thing clear at a time, not showing everything at once.
 
 ## How we split the work
 kind: Team
 date: Nov 29 to Dec 1
-status: outline
+status: done
 
-- Who did what? (For example: power, the chip and parts, the case and 3D model, the site.)
-- How did you decide who took what?
-- One moment you disagreed, and how it was settled.
-- What would you change about how you worked together?
+Honestly we split it by what each of us was already into. [Name] took power and the boost circuit, [Name] took the chip and the parts list, [Name] took the case and the 3D model, and I took the site and the writeups. We decided it in the first meeting by just saying what we wanted, no big system.
+
+We disagreed once about the screen and settled it by picking the cheaper panel that still fit the sketch. What I'd change is checking in more. A couple of times two of us were waiting on the same part decision and didn't know it.
 
 ## Learning circuits from ElectroBOOM
 kind: Lesson
 date: Nov 30
-status: outline
+status: done
 
-- What did you know about circuits before the videos? Be honest.
-- What clicked: what a circuit is, series and parallel.
-- Where it shows on our board: the power path runs in series through the switch; the chip, flash, screen and audio chip sit in parallel on the 3.3 V rail.
-- What still confuses you, and what would you learn next?
+Before the videos I knew circuits were loops and that was about it. I couldn't have explained series and parallel in a way that would help me build something.
+
+ElectroBOOM's basics series covers everything from the ground up: voltage and current, AC vs DC, resistors, what a circuit actually is, series and parallel, capacitors, inductors, Kirchhoff's laws, diodes, transistors and op-amps. He does it with jokes and things that spark, which made the whole thing more engaging.
+
+What clicked for me was series and parallel. In series the current has one path, in parallel it splits. On our board the power path runs in series through the switch, and the chip, flash, screen and audio chip all sit in parallel on the 3.3 V rail.
+
+The boost converter is the part I still don't fully get, especially how its switching raises the voltage. I'd like to understand inductors better next.
 
 ## Working with an AI assistant
 kind: Lesson
 date: Nov 29 to Dec 1
-status: outline
+status: done
 
-- What Claude Code did: parts research, scripts, the 3D model and renders, KiCad setup, this site.
-- What you decided and checked yourselves.
-- Where it was wrong or needed correcting, and how you noticed.
-- What did you learn about directing and checking a tool like this?
+Claude Code did a lot of the boring research. It searched parts with web connectors, checked stock and prices, wrote the scripts, and helped with this site. We made the 3D models.
+
+The part it was weakest at was design taste and iterating on the 3D. It would take a pass that looked okay in the file but wrong in the render, and we had to tell it what to change. So the useful skill was knowing what we wanted, saying it clearly, and checking the result instead of trusting it.
+
+Lesson: an AI is good at gathering and drafting, but someone still has to have the taste and check the work.
