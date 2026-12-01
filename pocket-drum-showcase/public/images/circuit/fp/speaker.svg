@@ -1,0 +1,69 @@
+<?xml version="1.0" standalone="no"?>
+ <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" 
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"> 
+<svg
+  xmlns:svg="http://www.w3.org/2000/svg"
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+  version="1.1"
+  width="20.596mm" height="28.450mm" viewBox="3.977 6.248 20.596 28.450">
+
+  
+<g style="fill:#3a3934; fill-opacity:1.000000;stroke:#3a3934; stroke-opacity:1.000000;
+stroke-linecap:round; stroke-linejoin:round;"
+ transform="translate(0 0) scale(1 1)">
+<path style="fill:#d4a54e; fill-opacity:1.000000; stroke:none;fill-rule:evenodd;"
+d="M 11.925000,33.898250
+11.925000,32.198250
+13.625000,32.198250
+13.625000,33.898250
+Z" /> 
+</g>
+<g style="fill:#d4a54e; fill-opacity:1.000000; stroke:none;">
+<circle cx="15.775000" cy="33.048250" r="0.850000" /> 
+<path style="fill:#d4a54e; fill-opacity:1.000000; stroke:none;fill-rule:evenodd;"
+d="M 11.925000,33.898250
+11.925000,32.198250
+13.625000,32.198250
+13.625000,33.898250
+Z" /> 
+</g>
+<g style="fill:#d4a54e; fill-opacity:1.000000; stroke:none;">
+<circle cx="15.775000" cy="33.048250" r="0.850000" /> 
+</g>
+<g style="fill:none; 
+stroke:#3a3934; stroke-width:0.999999; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<path d="M10.062000 7.048250
+L18.488000 7.048250
+" />
+<path d="M7.289500 9.448250
+L21.260500 9.448250
+" />
+<path d="M5.783000 11.848250
+L22.767000 11.848250
+" />
+<path d="M4.997000 14.248250
+L23.553000 14.248250
+" />
+<path d="M4.777000 16.648250
+L23.773000 16.648250
+" />
+<path d="M5.086500 19.048250
+L23.463500 19.048250
+" />
+<path d="M5.977000 21.448250
+L22.573000 21.448250
+" />
+<path d="M7.636000 23.848250
+L20.914000 23.848250
+" />
+</g>
+<g style="fill:#141414; fill-opacity:1.000000; stroke:none;">
+<circle cx="12.775000" cy="33.048250" r="0.450000" /> 
+</g>
+<g style="fill:#141414; fill-opacity:1.000000; stroke:none;">
+<circle cx="15.775000" cy="33.048250" r="0.450000" /> 
+</g> 
+</svg>

@@ -1,0 +1,45 @@
+<?xml version="1.0" standalone="no"?>
+ <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" 
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"> 
+<svg
+  xmlns:svg="http://www.w3.org/2000/svg"
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+  version="1.1"
+  width="5.030mm" height="9.910mm" viewBox="11.800 3.423 5.030 9.910">
+
+  
+<g style="fill:#3a3934; fill-opacity:1.000000;stroke:#3a3934; stroke-opacity:1.000000;
+stroke-linecap:round; stroke-linejoin:round;"
+ transform="translate(0 0) scale(1 1)">
+</g>
+<g style="fill:none; 
+stroke:#d4a54e; stroke-width:0.630000; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<path d="M12.415475 11.098250
+L12.415475 12.718250
+" />
+<path d="M13.685475 11.098250
+L13.685475 12.718250
+" />
+<path d="M14.945475 11.098250
+L14.945475 12.718250
+" />
+<path d="M16.215475 11.098250
+L16.215475 12.718250
+" />
+<path d="M16.215475 4.038250
+L16.215475 5.658250
+" />
+<path d="M14.945475 4.038250
+L14.945475 5.658250
+" />
+<path d="M13.685475 4.038250
+L13.685475 5.658250
+" />
+<path d="M12.415475 4.038250
+L12.415475 5.658250
+" />
+</g> 
+</svg>

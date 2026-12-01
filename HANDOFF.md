@@ -11,6 +11,7 @@ Written 2026-11-30 from the Claude Code chat of 2026-11-29. It holds what was sa
 6. [process.md](process.md): the team's process doc, including learning resources such as the circuit-basics videos.
 7. [pocket-drum/revisions.md](pocket-drum/revisions.md): the revision log. Every design change since the first draft, with the reason and what's still open. Add to it whenever something changes.
 8. [pocket-drum/animations/README.md](pocket-drum/animations/README.md): the three live 3D animations for the website, how they work and how to open them.
+9. [pocket-drum-showcase/README.md](pocket-drum-showcase/README.md): the portfolio site, and how its "part by part" x-ray works.
 
 ## Where things stand
 
@@ -26,8 +27,9 @@ Written 2026-11-30 from the Claude Code chat of 2026-11-29. It holds what was sa
 | KiCad project setup (board outline, JLCPCB rules, all 19 parts with footprints and 3D models) | Done 2026-11-30 | `pocket-drum/kicad/` (start with its README) |
 | Schematic and PCB in KiCad | Not started | `pocket-drum/kicad/` |
 | Firmware and Wokwi demo | Not started | |
-| Website | Not started. Three live 3D animations ready for it (hero, how it works, exploded), 2026-11-30 | `pocket-drum/animations/` |
-| Hours log, reflections, growth statement | Not started in this folder | |
+| Website | In progress. React Router site in `pocket-drum-showcase/`. Its home page opens on the rough sketches and the first render, then the "part by part" x-ray (the paper sketch's 11 callouts, one per scroll), then the circuit and how it was designed, then the final renders, and ends on the process (timelapses, the circuit-basics videos, a timeline). One page; `/process` redirects to it. Done 2026-12-01. Three standalone animations also exist, from 2026-11-30. | `pocket-drum-showcase/` (start with its README), `pocket-drum/animations/` |
+| Videos (blue finishes) | Started 2026-12-01. Three blue finishes (Navy, Cobalt, Ice) and six fixed-camera shots are designed, and their frame data is exported. The Blender render script hasn't been written, so no video exists yet. | `pocket-drum/videos/`, `FINISHES` in `pocket-drum/3d/build_mockup.py` |
+| Hours log, reflections, growth statement | Scaffolded 2026-12-01: the site's timeline logs every session; reflection and growth-statement outlines wait in `pocket-drum-showcase/app/content/` for the team to rewrite in their own words. | `pocket-drum-showcase/app/content/` |
 
 ## What the user wants (preferences shown in the chat)
 
@@ -47,6 +49,8 @@ Written 2026-11-30 from the Claude Code chat of 2026-11-29. It holds what was sa
 - They said they liked the original Monolith render and asked for it to be improved, not replaced.
 
 ## What the rubric rewards (analysis from the first reply)
+
+**Hours:** the rubric sets no number of hours (checked 2026-12-01). It asks for hours completed, documented by date with what happened in each session and the tools used, and suggests building the portfolio during the Weeks 9–11 homework time. `ENGR1000 Plan.md` sets no target either.
 
 The rubric never grades the circuit itself. All 100 points go to how it's documented:
 
@@ -127,6 +131,18 @@ These are the Claude session timestamps on 2026-11-29, in US Eastern time (UTC�
 | 10:53–11:16 pm | Redrew sketch B3 (v0.3) and rebuilt the 3D mockup (v3) for the real screen panel: smaller glass, 22.5 mm slot, flex tail folding back under the screen. Full renders and GLBs rebuilt. |
 | 11:00–11:06 pm | One-page Letter overview of board B3 for the paper notebook, in grid and print versions (`pocket-drum/sketches/notebook/`, made by `make_notebook_page.py`). Done in a forked session. |
 | 11:20–11:52 pm | Three live 3D website animations of B3 playing a beat in three.js: a hero loop, a captioned "making a beat" walkthrough and an exploded view. Keys press, knobs turn, LEDs follow the beat, the screen draws live, optional sound. Posters and storyboards made with headless Chrome (`pocket-drum/animations/`). |
+| **2026-12-01** | |
+| 11:55 pm–12:22 am | Three blue finishes (Navy, Cobalt, Ice) in `build_mockup.py`. Six fixed-camera video shots designed, with each frame's key, light, knob and screen data, and the audio, exported (`pocket-drum/videos/`). Stopped at the usage limit, before the Blender render script. |
+| 2:10–3:05 am | The site's exploded view rebuilt as a "part by part" x-ray, following the 11 callouts on the paper sketch. The focused part stays solid; the rest turns to fresnel glass with faint feature lines. The camera turns to each part. The grille and flex-slot regions were cut into their own objects (`build_mockup.py --split`). Every stop was screenshotted with headless Chrome (`pocket-drum/screenshots/site-2026-12-01/`). |
+| 6:50–7:05 am | Home page: the first screen now shows the rough work (the paper sketch, three layout studies, the first render) and the bottom shows the final renders. The x-ray's notes are larger and brighter, the finale is called "Back together", the ` · ` separators are gone and the type is down to three styles. |
+| 7:10–7:20 am | The x-ray can be dragged to turn the camera at any point in the scroll; it springs back to the scroll's pose on release. |
+| 7:24–7:40 am | A circuit section on the site's home page: the eight design steps as a flowchart, the 19 KiCad footprints at true scale, an interactive block diagram, the pin and power budgets as charts, the six layouts, the KiCad renders, R1–R10, and what's next. The footprints and a render of the board come straight from KiCad (`pocket-drum-showcase/scripts/make-kicad.py`). |
+| 7:42–7:55 am | The site became one page. The process moved to the bottom of `/`: two looping timelapses made from the screen recordings (coding, 39 min in 41 s; Blender at 2×), the three circuit-basics videos with ElectroBOOM's first, and a three-day timeline. `/process` redirects there. **Check before deploying:** the coding timelapse shows the Cloudflare dashboard and other screen contents (see the showcase README). |
+| 7:56–8:00 am | The process section's timeline redrawn as a centred vertical history: seven milestones newest first, date pills (the newest orange), text alternating sides with a picture opposite. |
+| 8:02–8:15 am | Timeline retitled "One week, one board." and extended to 16 milestones: 4 dashed "Next" ones (undated) and 12 done. It now has a fisheye: the entry nearest the pointer, or the screen's middle, grows and turns from grey to ink and orange. Checked the rubric for recommended hours: there are none (see below). |
+| 8:15–8:21 am | The timeline became the experience log: all 17 working sessions (Nov 29 to Dec 1) with time windows, what was done, tools and skills, plus totals (17 sessions, 9.4 hours of session windows, 27 tools). The undated "Next" items were removed. |
+| 8:21–8:27 am | Experience log restyled: more space between entries, larger pills, lines and pictures, larger text, and three type styles (display titles, body text, one label size). Checked that magnified entries stay inside the page. |
+| 8:28–8:31 am | Timeline retitled "Timeline". Scaffolds added at the bottom of the page for the parts the team must write: in-process image slots (3 filled, 6 waiting for photos), nine reflection outlines in `pocket-drum-showcase/app/content/reflections.md`, and a four-part growth statement outline in `app/content/growth.md`. Outlines show as dashed drafts until marked `status: done`. |
 
 ## How the work was checked
 
@@ -265,6 +281,8 @@ The v1 renders are kept in `pocket-drum/renders/v1/` for before/after.
 3. ~~Swap in KiCad's footprints where imported ones failed.~~ Done 2026-11-30 (R5–R7). USB-C stays: the user prefers it.
 4. Start the schematic from Raspberry Pi's RP2350 hardware guide and Adafruit's TLV320DAC3100 breakout.
 5. Place footprints from the placement CSV.
+
+**Tested 2026-12-01:** the site's home page in Chrome at 1440 × 900 (the first screen, every x-ray stop, the rail, dragging the camera, the circuit section and its block diagram, the renders, the timelapses autoplaying, the video links, the /process redirect, type check, production build, frame time). Not tuned for phones.
 
 **Tested 2026-11-30:** the GLBs open in three.js with their materials, and the animations move their parts by name (`pocket-drum/animations/README.md`). Still untested: the GLB's own explode clips (the animations move the layer nodes instead) and the animation sound by ear.
 

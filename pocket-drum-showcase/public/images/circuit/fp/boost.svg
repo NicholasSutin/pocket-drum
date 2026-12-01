@@ -1,0 +1,53 @@
+<?xml version="1.0" standalone="no"?>
+ <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" 
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"> 
+<svg
+  xmlns:svg="http://www.w3.org/2000/svg"
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+  version="1.1"
+  width="2.700mm" height="1.900mm" viewBox="13.656 4.398 2.700 1.900">
+
+  
+<g style="fill:#3a3934; fill-opacity:1.000000;stroke:#3a3934; stroke-opacity:1.000000;
+stroke-linecap:round; stroke-linejoin:round;"
+ transform="translate(0 0) scale(1 1)">
+<path style="fill:#d4a54e; fill-opacity:1.000000; stroke:none;fill-rule:evenodd;"
+d="M 16.055951,5.998250
+15.455951,5.998250
+15.455951,5.698250
+16.055951,5.698250
+Z" /> 
+<path style="fill:#d4a54e; fill-opacity:1.000000; stroke:none;fill-rule:evenodd;"
+d="M 16.055951,5.498250
+15.455951,5.498250
+15.455951,5.198250
+16.055951,5.198250
+Z" /> 
+<path style="fill:#d4a54e; fill-opacity:1.000000; stroke:none;fill-rule:evenodd;"
+d="M 16.055951,4.998250
+15.455951,4.998250
+15.455951,4.698250
+16.055951,4.698250
+Z" /> 
+<path style="fill:#d4a54e; fill-opacity:1.000000; stroke:none;fill-rule:evenodd;"
+d="M 14.555951,4.998250
+13.955951,4.998250
+13.955951,4.698250
+14.555951,4.698250
+Z" /> 
+<path style="fill:#d4a54e; fill-opacity:1.000000; stroke:none;fill-rule:evenodd;"
+d="M 14.555951,5.498250
+13.955951,5.498250
+13.955951,5.198250
+14.555951,5.198250
+Z" /> 
+<path style="fill:#d4a54e; fill-opacity:1.000000; stroke:none;fill-rule:evenodd;"
+d="M 14.555951,5.998250
+13.955951,5.998250
+13.955951,5.698250
+14.555951,5.698250
+Z" /> 
+</g> 
+</svg>
