@@ -289,7 +289,7 @@ The v1 renders are kept in `pocket-drum/renders/v1/` for before/after.
 **Quick artifact:** print `layout-b3-monolith.svg` at 100% and do the paper finger test (`layout-notes.md`, next steps).
 
 **Still open from the plan:**
-- the presentation script, worked backwards from the rubric to fit 5 minutes
+- ~~the presentation script, worked backwards from the rubric to fit 5 minutes~~ Drafted 2026-12-01: `presentation/Pocket-Drum-Presentation.pptx`, 15 short slides (one idea each) for a 4:35 talk (Nick 1:30, CJ 1:35, James 1:30), with four "how it works" slides (making a beat, the sound path, the power path, the key grid), and the run of show and each speaker's lines in the speaker notes. Rebuild with `presentation/build_deck.js` (needs pptxgenjs). James's growth slide (13) is still to fill in.
 - the hours log
 - the reflections
 - the growth statement
