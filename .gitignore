@@ -3,5 +3,8 @@
 mood-board/
 pocket-drum/
 
+!.env.example
+.env
+.env*
 .env.*
 node_modules/
