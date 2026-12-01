@@ -391,7 +391,11 @@ pres.addSection({ title: "Close" });
   ]);
 }
 {
-  const s = coverSlide("Close");
+  // A Cycles render with a transparent background (../pocket-drum/3d/render_transparent.py), trimmed to the board.
+  const s = pres.addSlide({ masterName: "COVER", sectionTitle: "Close" });
+  const RH = 6.2, RW = RH * 1678 / 1430;
+  s.addImage({ path: path.join(IMG, "q-render.png"), x: W - 0.3 - RW, y: (H - RH) / 2, w: RW, h: RH,
+    altText: "Render of the Pocket Drum in the graphite finish: dark lid, light keys, a white and an orange knob", objectName: "Board render" });
   text(s, "Questions?", { x: M - 0.05, y: 2.6, w: 5.1, h: 1.2, fontSize: 60, bold: true, color: ORANGE, fontFace: "+mj-lt", objectName: "Questions" });
   text(s, "Nick, CJ and James", { x: M, y: 4.2, w: 4.9, h: 0.4, fontSize: 18, bold: true, color: PAPER, objectName: "Team" });
   text(s, [{ text: "drum.nicholassutin.com", options: { hyperlink: { url: URL } } }],
