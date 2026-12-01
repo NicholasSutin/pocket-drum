@@ -104,13 +104,10 @@ export default function Home() {
     <CircuitSection />
 
     <section className="closing">
-      <p className="eyebrow">A concept, accounted for</p>
-      <h2>From rhythm<br />to <em>record.</em></h2>
-      <p>The Pocket Drum is a documented engineering concept: scaled sketches, actual components, placement checks, enclosure studies, and an assembly model all point to the same object.</p>
+      <h2>Final renders</h2>
     </section>
 
     <section id="renders" className="renders" aria-label="Final renders">
-      <p className="eyebrow">Final renders</p>
       <div className="renders-grid">
         {RENDERS.map((r) => <figure key={r.src}>
           <img src={r.src} alt={r.alt} width={r.width} height={r.height} loading="lazy" decoding="async" />
