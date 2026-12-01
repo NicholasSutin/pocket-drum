@@ -93,7 +93,6 @@ function History() {
       <div><dt className="label">Tools</dt><dd>{TOOLS.length}</dd></div>
     </dl>
     <p className="h-tools-all">{TOOLS.map((t) => <span key={t} className="label">{t}</span>)}</p>
-    <p className="h-assist label">Claude Code assisted throughout</p>
     <ol ref={list}>
       {SESSIONS.map((m, i) => <li key={m.title} className={[i % 2 ? "left" : "right", i === 0 ? "now" : ""].join(" ").trim()}>
         <span className="pill label">{m.date}</span>
