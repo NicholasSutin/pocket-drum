@@ -1,69 +1,81 @@
-import { OrbitControls, useGLTF } from "@react-three/drei";
+import { useGLTF } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useState } from "react";
-import { MathUtils } from "three";
+import { Color, MathUtils, Mesh, MeshStandardMaterial } from "three";
 
-import type { ExplodedLayer } from "../../data/pocket-drum";
+import type { FeatureHighlight } from "../../data/pocket-drum";
 
-type ExplodedViewerProps = {
-  modelUrl: string;
-  layers: readonly ExplodedLayer[];
-};
+type ExplodedViewerProps = { modelUrl: string; activeFeature: FeatureHighlight };
+type TrackedMaterial = { material: MeshStandardMaterial; active: boolean; originalColor: Color };
+const accent = new Color("#ff4b12");
+const wire = new Color("#78909a");
+const black = new Color("#000000");
 
-function ExplodedModel({ modelUrl, layers, exploded }: ExplodedViewerProps & { exploded: boolean }) {
+function matchesFeature(name: string, prefixes: readonly string[]) { return prefixes.some((prefix) => name.startsWith(prefix)); }
+
+function Assembly({ modelUrl, activeFeature }: ExplodedViewerProps) {
   const { scene } = useGLTF(modelUrl);
   const model = useMemo(() => scene.clone(true), [scene]);
-  const layerNodes = useMemo(
-    () => layers.flatMap((layer) => {
-      const node = model.getObjectByName(layer.node);
-      return node ? [{ node, restY: node.position.y, offsetMm: layer.offsetMm }] : [];
-    }),
-    [layers, model],
-  );
+  const tracked = useMemo(() => {
+    const materials: TrackedMaterial[] = [];
+    model.traverse((child) => {
+      if (!(child instanceof Mesh)) return;
+      child.material = Array.isArray(child.material) ? child.material.map((material) => material.clone()) : child.material.clone();
+      const active = matchesFeature(child.name, activeFeature.meshPrefixes);
+      (Array.isArray(child.material) ? child.material : [child.material]).forEach((material) => {
+        if (material instanceof MeshStandardMaterial) materials.push({ material, active, originalColor: material.color.clone() });
+      });
+    });
+    return materials;
+  }, [model]);
+
+  useEffect(() => {
+    model.traverse((child) => {
+      if (!(child instanceof Mesh)) return;
+      const isActive = matchesFeature(child.name, activeFeature.meshPrefixes);
+      (Array.isArray(child.material) ? child.material : [child.material]).forEach((material) => {
+        if (!(material instanceof MeshStandardMaterial)) return;
+        material.wireframe = !isActive;
+        material.transparent = true;
+        material.depthWrite = isActive;
+        material.needsUpdate = true;
+      });
+    });
+    tracked.forEach((entry) => { entry.active = false; });
+    model.traverse((child) => {
+      if (!(child instanceof Mesh)) return;
+      const isActive = matchesFeature(child.name, activeFeature.meshPrefixes);
+      (Array.isArray(child.material) ? child.material : [child.material]).forEach((material) => {
+        if (!(material instanceof MeshStandardMaterial)) return;
+        const entry = tracked.find((item) => item.material === material);
+        if (entry) entry.active = isActive;
+      });
+    });
+  }, [activeFeature, model, tracked]);
 
   useFrame((_, delta) => {
-    for (const layer of layerNodes) {
-      const destination = layer.restY + (exploded ? layer.offsetMm * 0.001 : 0);
-      layer.node.position.y = MathUtils.damp(layer.node.position.y, destination, 5, delta);
-    }
+    tracked.forEach(({ material, active, originalColor }) => {
+      material.opacity = MathUtils.damp(material.opacity, active ? 1 : 0.12, 7, delta);
+      material.emissive.lerp(active ? accent : black, 1 - Math.exp(-delta * 7));
+      material.emissiveIntensity = MathUtils.damp(material.emissiveIntensity, active ? 0.45 : 0, 7, delta);
+      material.color.lerp(active ? originalColor : wire, 1 - Math.exp(-delta * 4));
+    });
   });
-
   return <primitive object={model} />;
 }
 
-function ViewerCanvas(props: ExplodedViewerProps & { exploded: boolean }) {
-  return (
-    <Canvas camera={{ fov: 30, position: [0.22, 0.16, 0.27] }} dpr={[1, 2]} gl={{ antialias: true, powerPreference: "high-performance" }}>
-      <color attach="background" args={["#161719"]} />
-      <ambientLight intensity={1.4} />
-      <directionalLight intensity={2.5} position={[-0.3, 0.7, 0.45]} />
-      <directionalLight intensity={1.1} position={[0.45, 0.25, -0.6]} />
-      <Suspense fallback={null}><ExplodedModel {...props} /></Suspense>
-      <OrbitControls autoRotate={!props.exploded} autoRotateSpeed={0.8} enablePan={false} maxDistance={0.55} minDistance={0.16} />
-    </Canvas>
-  );
+function Scene(props: ExplodedViewerProps) {
+  return <Canvas camera={{ fov: 30, position: [0.23, 0.15, 0.31] }} dpr={[1, 2]} gl={{ antialias: true, powerPreference: "high-performance" }}>
+    <color attach="background" args={["#131415"]} />
+    <ambientLight intensity={1.3} />
+    <directionalLight intensity={2.8} position={[-0.32, 0.65, 0.45]} />
+    <directionalLight intensity={0.9} position={[0.4, 0.18, -0.5]} />
+    <Suspense fallback={null}><Assembly {...props} /></Suspense>
+  </Canvas>;
 }
 
-/** Canvas mounts only after hydration, keeping WebGL out of the Worker render. */
-export function ExplodedViewer({ modelUrl, layers }: ExplodedViewerProps) {
+export function ExplodedViewer(props: ExplodedViewerProps) {
   const [hydrated, setHydrated] = useState(false);
-  const [exploded, setExploded] = useState(false);
   useEffect(() => setHydrated(true), []);
-
-  return (
-    <section className="exploded-viewer" aria-label="Interactive exploded view">
-      <div className="canvas-wrap">
-        {hydrated ? <ViewerCanvas modelUrl={modelUrl} layers={layers} exploded={exploded} /> : <div className="viewer-loading">Loading the 3D assembly…</div>}
-      </div>
-      <div className="viewer-sidebar">
-        <button aria-pressed={exploded} className="button viewer-toggle" onClick={() => setExploded((value) => !value)} type="button">
-          {exploded ? "Reassemble" : "Explode assembly"}
-        </button>
-        <p className="viewer-help">Drag to rotate · Scroll or pinch to zoom</p>
-        <ul className="layer-list" aria-label="Assembly layers">
-          {layers.map((layer) => <li key={layer.node}><strong>{layer.label}</strong><span>{layer.description}</span></li>)}
-        </ul>
-      </div>
-    </section>
-  );
+  return <div className="exploded-viewer">{hydrated ? <Scene {...props} /> : <div className="viewer-loading">Loading the assembly…</div>}</div>;
 }
