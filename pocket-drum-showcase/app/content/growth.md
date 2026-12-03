@@ -84,31 +84,47 @@ PCB design is the first one. I'd like to finish this board's schematic and route
 # James
 
 ## Where I started
-status: outline
+status: done
 
-- What did you think engineering was before ENGR 1000?
-- Had you designed a circuit, or anything electronic, before this project?
-- What did you expect this project to be like?
+Before ENGR 1000, I viewed engineering as engineers in a warehouse working on and building complex machines all day, similar to auto mechanics. However, I had not understood how much research, planning, validation and revision went into designing a product before it could be manufactured.
+
+Before this project, I had some experience working with a Raspberry Pi Pico, programming a microcontroller, connecting external LEDs and buttons, and experimenting with sensors. While this gave me experience with electronics and elementary embedded programming, I had never designed a complete custom printed circuit board. Most of my previous work relied on an existing development board.
+
+Going into this project, I expected to learn more about circuit design, electronic components and the software engineers use to develop hardware. I initially underestimated how many constraints would need to be considered before even beginning the schematic. Designing the pocket drum helped me understand the difference between using existing hardware and designing hardware of my own.
 
 ## How my understanding changed
-status: outline
+status: done
 
-- Pick two or three moments from the timeline that changed how you think. For example: finding the LED voltage problem on paper (R1), choosing B3 by drawing to scale (R2), footprints that looked right but failed review (R4 to R7).
-- Engineering as trade-offs: what did you give up for what?
-- Real constraints: parts in stock, datasheets, design rules. How did they shape the design?
-- Documenting as you go: did keeping a log change how you worked?
+One of the most significant moments for us was identifying an LED voltage problem. The LEDs required a minimum of 3.7 V, while our lithium-polymer battery could discharge to around 3.0 V. To fix this, we added a 5 V boost converter and a logic-level shifter to the design. This helped us see how important it is to consider the entire range of a component rather than simply its specs. It also showed me that engineers can identify and prevent hardware failures before physically building a product.
+
+Another important moment was establishing the microcontroller's GPIO pin limit. Connecting all 23 buttons individually would have used most of the RP2350A's available GPIO pins. By organizing the buttons into a matrix, we reduced that requirement to ten pins. This also helped me understand that engineering is not always about selecting the most powerful hardware but about using available resources more efficiently.
+
+A third moment was discovering problems with the imported component footprints during the KiCad review. Components that initially appeared suitable had manufacturing or physical design issues.
 
 ## Connections to coursework
-status: outline
+status: done
 
-- Name specific courses, not just "my classes": [course name] taught me [idea], and it showed up when [moment in this project].
-- Which ideas from ENGR 1000 itself did you use?
-- What do you now want to take a course in because of this project?
+CSE 1010 – Introduction to Computing for Engineers
+
+CSE 1010 introduced me to loops, conditional statements, lists and functions; basic coding. These concepts helped me understand how the Pocket Drum's firmware could eventually operate. For example, a loop could repeatedly scan the button matrix, while conditional statements could determine whether a particular drum sound should play during each step of the sequence. Lists could also be used to represent the individual steps of a drum pattern.
+
+Calculus I
+
+Calculus I introduced me to derivatives and how they describe rates of change. One application of this concept is the behavior of inductors within a boost converter.
+
+ENGR 1000 – Orientation to Engineering
+
+Throughout this project, we applied several concepts introduced in ENGR 1000, particularly the iterative engineering design process, teamwork, problem-solving and designing around constraints.
+
+We also applied human-centered design principles by considering the device's portability, affordability and usability. The spacing between the knobs, the positioning of the speaker and the overall dimensions of the device were all decisions that affected the user experience.
 
 ## Skills I want to keep building
-status: outline
+status: done
 
-- Name two or three skills, each with how you'll build it. For example:
-- PCB design: finish this board's schematic and route it in KiCad.
-- Firmware: write the drum engine and try it in the Wokwi simulator.
-- Hands-on: solder a small kit to see a real board come together.
+PCB and circuit design
+
+I want to continue developing my ability to design custom printed circuit boards using KiCad.
+
+I also want to expand my understanding of microcontrollers and low-level programming, particularly using C and C++. I plan to continue experimenting with the Raspberry Pi Pico and eventually move toward STM32 microcontrollers.
+
+I would like to gain more hands-on experience assembling, testing and debugging electronic circuits. I plan to practice soldering and use breadboards to prototype individual circuits before incorporating them into a PCB. I would also like to become more comfortable using multimeters, oscilloscopes and other diagnostic equipment available at CoCreate. Eventually, I want to manufacture and assemble a custom PCB and compare its physical performance against my original design expectations.
