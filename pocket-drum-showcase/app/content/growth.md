@@ -86,45 +86,43 @@ PCB design is the first one. I'd like to finish this board's schematic and route
 ## Where I started
 status: done
 
-Before ENGR 1000, I viewed engineering as engineers in a warehouse working on and building complex machines all day, similar to auto mechanics. However, I had not understood how much research, planning, validation and revision went into designing a product before it could be manufactured.
+Before ENGR 1000, I pictured engineers in a warehouse building complex machines all day, kind of like auto mechanics. I hadn't understood how much research, planning, validation and revision goes into designing a product before it can be manufactured.
 
-Before this project, I had some experience working with a Raspberry Pi Pico, programming a microcontroller, connecting external LEDs and buttons, and experimenting with sensors. While this gave me experience with electronics and elementary embedded programming, I had never designed a complete custom printed circuit board. Most of my previous work relied on an existing development board.
+Before this project, I had some experience with a Raspberry Pi Pico: programming the microcontroller, connecting external LEDs and buttons, and experimenting with sensors. That gave me some experience with electronics and basic embedded programming, but I had never designed a complete custom circuit board. Most of what I'd built relied on an existing development board.
 
-Going into this project, I expected to learn more about circuit design, electronic components and the software engineers use to develop hardware. I initially underestimated how many constraints would need to be considered before even beginning the schematic. Designing the pocket drum helped me understand the difference between using existing hardware and designing hardware of my own.
+Going into this project, I expected to learn more about circuit design, electronic components and the software engineers use to develop hardware. I underestimated how many constraints we'd have to work through before we even started the schematic. Designing the pocket drum showed me how different it is to design your own hardware instead of building on someone else's board.
 
 ## How my understanding changed
 status: done
 
-One of the most significant moments for us was identifying an LED voltage problem. The LEDs required a minimum of 3.7 V, while our lithium-polymer battery could discharge to around 3.0 V. To fix this, we added a 5 V boost converter and a logic-level shifter to the design. This helped us see how important it is to consider the entire range of a component rather than simply its specs. It also showed me that engineers can identify and prevent hardware failures before physically building a product.
+One of the biggest moments for us was finding the LED voltage problem. The LEDs need at least 3.7 V, but our lithium-polymer battery can drop to around 3.0 V, so near the end of a charge the lights could dim or stop working. At a normal charge everything looked fine. The problem only showed up at the low end of the battery's range. We caught it just by reading the minimum voltages in the datasheets, before anything was built, and fixed it by adding a 5 V boost converter and a logic-level shifter.
 
-Another important moment was establishing the microcontroller's GPIO pin limit. Connecting all 23 buttons individually would have used most of the RP2350A's available GPIO pins. By organizing the buttons into a matrix, we reduced that requirement to ten pins. This also helped me understand that engineering is not always about selecting the most powerful hardware but about using available resources more efficiently.
+Another important moment was working out how many GPIO pins we had. Wiring all 23 buttons to their own pins would have used up most of the RP2350A's GPIO. Arranging them in a 5 by 5 matrix brought that down to ten pins. So instead of looking for a chip with more pins, we used the pins we had more efficiently.
 
-A third moment was discovering problems with the imported component footprints during the KiCad review. Components that initially appeared suitable had manufacturing or physical design issues.
+A third moment was the footprint review in KiCad. The footprints we imported looked fine, but when we put them all on a test board and ran it through JLCPCB's design rules, three of them failed. The USB-C pads were only 0.10 mm apart, the knob's outline crossed over itself and the LED had no opening for its light. We switched to KiCad's own checked footprints and rechecked the 3D models from above and below.
 
 ## Connections to coursework
 status: done
 
 CSE 1010 – Introduction to Computing for Engineers
 
-CSE 1010 introduced me to loops, conditional statements, lists and functions; basic coding. These concepts helped me understand how the Pocket Drum's firmware could eventually operate. For example, a loop could repeatedly scan the button matrix, while conditional statements could determine whether a particular drum sound should play during each step of the sequence. Lists could also be used to represent the individual steps of a drum pattern.
+CSE 1010 taught me the basics of coding: loops, conditional statements, lists and functions. Those are the same pieces the Pocket Drum's firmware would be built from. A loop would keep scanning the button matrix to see which keys are pressed. A list could hold the steps of a drum pattern, and an if statement would check each step to decide whether a drum sound plays.
 
 Calculus I
 
-Calculus I introduced me to derivatives and how they describe rates of change. One application of this concept is the behavior of inductors within a boost converter.
+Calculus I introduced me to derivatives and how they describe rates of change. That's how the inductor in the boost converter works: the voltage across it depends on how quickly the current through it changes. That rate of change is a derivative, and it's what lets the converter step the battery up to 5 V.
 
 ENGR 1000 – Orientation to Engineering
 
-Throughout this project, we applied several concepts introduced in ENGR 1000, particularly the iterative engineering design process, teamwork, problem-solving and designing around constraints.
+ENGR 1000 taught us that the design process is iterative, and this project went through a lot of rounds. We drew six layouts before picking B3, replaced the screen after finding out ours was a module and swapped three footprints after review.
 
-We also applied human-centered design principles by considering the device's portability, affordability and usability. The spacing between the knobs, the positioning of the speaker and the overall dimensions of the device were all decisions that affected the user experience.
+We also used human-centered design by thinking about portability, cost and how the device would feel to use. In layouts A and B the two knobs were only 1 mm apart, which is too close for fingers. B3 moved them 52 mm apart and kept the speaker facing forward, toward the person playing it.
 
 ## Skills I want to keep building
 status: done
 
-PCB and circuit design
+I want to keep getting better at designing custom PCBs in KiCad.
 
-I want to continue developing my ability to design custom printed circuit boards using KiCad.
+I also want to learn more about microcontrollers and low-level programming, especially in C and C++. I plan to keep experimenting with the Raspberry Pi Pico and eventually move on to STM32 microcontrollers.
 
-I also want to expand my understanding of microcontrollers and low-level programming, particularly using C and C++. I plan to continue experimenting with the Raspberry Pi Pico and eventually move toward STM32 microcontrollers.
-
-I would like to gain more hands-on experience assembling, testing and debugging electronic circuits. I plan to practice soldering and use breadboards to prototype individual circuits before incorporating them into a PCB. I would also like to become more comfortable using multimeters, oscilloscopes and other diagnostic equipment available at CoCreate. Eventually, I want to manufacture and assemble a custom PCB and compare its physical performance against my original design expectations.
+I'd also like more hands-on experience building, testing and debugging circuits. I plan to practice soldering and use breadboards to try out each part of a circuit before putting it on a PCB. I'd like to get more comfortable with the multimeters, oscilloscopes and other equipment at CoCreate too. Eventually, I want to get a custom PCB made, assemble it myself and see how close it comes to what I designed.
