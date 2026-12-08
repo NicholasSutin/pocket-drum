@@ -15,7 +15,7 @@ export function HowItWorks() {
     <header className="circuit-head">
       <p className="eyebrow">How it works</p>
       <h2 id="how-title">Pick, tap,<br /><em>play.</em></h2>
-      <p className="how-intro">How you'd make a beat on it, and what happens inside the board when you do. This is how it's designed to work: the board hasn't been built and its firmware isn't written yet.</p>
+      <p className="how-intro">How you'd make a beat on it, and what happens inside the board when you do. This is how it's designed to work.</p>
     </header>
 
     <Panel id="how-beat" n="01" title="Make a beat in 16 steps" note="Pick a drum, tap the steps where it should hit, and press PLAY. Try it on the board here.">

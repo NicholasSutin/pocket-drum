@@ -45,21 +45,20 @@ export function CircuitSection() {
     </Panel>
 
     <Panel id="c-revise" n="07" title="Ten fixes before building" note="Each one caught on paper or in KiCad, and logged.">
-      <ol className="revisions">{REVISIONS.map((r) => <li key={r.n} className={r.open ? "open" : ""}>
+      <ol className="revisions">{REVISIONS.map((r) => <li key={r.n}>
         <b>R{r.n}</b><span className="label">{r.area}</span><p>{r.title}</p>
       </li>)}</ol>
-      <p className="label rev-key"><i />Something still open</p>
     </Panel>
 
-    <Panel id="c-next" n="08" title="Next: schematic and PCB" note="The board is set up in KiCad with its outline, holes and rules. Wiring it up comes next." next>
-      <Next />
+    <Panel id="c-board" n="08" title="The board in KiCad" note="Set up to the layout's size on JLCPCB's rules, with every part's footprint and 3D model in its library.">
+      <Board />
     </Panel>
   </section>;
 }
 
 /** One step: number, title and one line on the left (sticky), the picture or diagram on the right. Also used by How it works. */
-export function Panel({ id, n, title, note, next, children }: { id: string; n: string; title: string; note: string; next?: boolean; children: ReactNode }) {
-  return <article id={id} className={`c-panel${next ? " next" : ""}`}>
+export function Panel({ id, n, title, note, children }: { id: string; n: string; title: string; note: string; children: ReactNode }) {
+  return <article id={id} className="c-panel">
     <div className="c-text">
       <p className="label c-n">{n}</p>
       <h3>{title}</h3>
@@ -73,7 +72,7 @@ export function Panel({ id, n, title, note, next, children }: { id: string; n: s
 function Flow() {
   return <nav className="flow" aria-label="How the circuit was designed">
     <ol>
-      {STEPS.map((s) => <li key={s.n} className={s.next ? "next" : ""}>
+      {STEPS.map((s) => <li key={s.n}>
         <a href={`#${s.anchor}`}><span className="label">{s.n}</span><b>{s.title}</b><span className="label">{s.date}</span></a>
       </li>)}
     </ol>
@@ -200,15 +199,14 @@ function KiCad() {
   </div>;
 }
 
-function Next() {
-  return <div className="next-board">
-    <img src="/images/circuit/kicad-board.webp" alt="KiCad 3D render of the empty board: black, 75 by 106 mm, four gold mounting holes" width={772} height={727} loading="lazy" />
+function Board() {
+  return <div className="board-panel">
+    <img src="/images/circuit/kicad-board.webp" alt="KiCad 3D render of the board: black, 75 by 106 mm, four gold mounting holes" width={772} height={727} loading="lazy" />
     <ul>
-      <li><span className="label">Done</span>Board outline, 4 layers, JLCPCB rules</li>
-      <li><span className="label">Done</span>All 19 parts with footprints and 3D models</li>
-      <li className="todo"><span className="label">Next</span>Schematic</li>
-      <li className="todo"><span className="label">Next</span>Place and route the board</li>
-      <li className="todo"><span className="label">Next</span>Firmware, tried in a simulator</li>
+      <li><span className="label">Size</span>75 × 106 mm, 8 mm corners</li>
+      <li><span className="label">Layers</span>Four, on JLCPCB's design rules</li>
+      <li><span className="label">Holes</span>Four M2 mounting holes</li>
+      <li><span className="label">Parts</span>All 19, with footprints and 3D models</li>
     </ul>
   </div>;
 }

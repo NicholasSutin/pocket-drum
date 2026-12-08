@@ -59,7 +59,6 @@ h2 { font-size:clamp(2.8rem,5.5vw,6rem); }
 .flow a .label:first-child { color:var(--orange); }
 .flow a b { flex:1; font-size:1.02rem; font-weight:600; letter-spacing:-.02em; line-height:1.15; }
 .flow a .label:last-child { color:#8a8983; }
-.flow li.next a { border-style:dashed; color:#77756e; }
 .flow-loop { border:1px solid var(--orange); border-top:0; bottom:.4rem; height:2.6rem; left:calc(100% / 8 * 1.5); position:absolute; right:calc(100% / 8 * 1.5); }
 .flow-loop::before { border-bottom:8px solid var(--orange); border-left:5px solid transparent; border-right:5px solid transparent; content:""; left:-5.5px; position:absolute; top:-8px; }
 .flow-loop span { background:var(--paper); bottom:-.45rem; color:var(--orange); left:50%; padding:0 .7rem; position:absolute; transform:translateX(-50%); white-space:nowrap; }
@@ -69,7 +68,6 @@ h2 { font-size:clamp(2.8rem,5.5vw,6rem); }
 .c-text h3 { font-size:clamp(1.9rem,2.6vw,2.6rem); line-height:.95; margin-bottom:1rem; }
 .c-text p:last-child { color:#55544f; font-size:1.02rem; line-height:1.45; margin:0; }
 .c-visual { min-width:0; }
-.c-panel.next h3 { color:#77756e; }
 .spec { display:grid; gap:2rem 1.5rem; grid-template-columns:repeat(3,1fr); list-style:none; margin:0; padding:0; }
 .spec li { border-top:1px solid var(--ink); display:flex; flex-direction:column; gap:.7rem; padding-top:.9rem; }
 .spec b { font-size:clamp(2.6rem,4.2vw,4.4rem); font-weight:600; letter-spacing:-.06em; line-height:.9; }
@@ -140,22 +138,17 @@ h2 { font-size:clamp(2.8rem,5.5vw,6rem); }
 .revisions { display:grid; gap:1.6rem 1.2rem; grid-template-columns:repeat(5,1fr); list-style:none; margin:0; padding:0; }
 .revisions li { border-top:1px solid var(--ink); padding-top:.8rem; }
 .revisions b { display:block; font-size:1.7rem; font-weight:600; letter-spacing:-.05em; line-height:1; margin-bottom:.5rem; }
-.revisions li.open b::after, .rev-key i { background:var(--orange); border-radius:50%; content:""; display:inline-block; height:.45rem; margin-left:.45rem; vertical-align:middle; width:.45rem; }
 .revisions .label { color:#77756e; }
 .revisions p { font-size:.95rem; line-height:1.35; margin:.45rem 0 0; }
-.rev-key { color:#77756e; margin:1.8rem 0 0; }
-.rev-key i { margin:0 .5rem 0 0; }
-.next-board { align-items:center; display:grid; gap:3rem; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
-.next-board img { display:block; height:auto; max-width:26rem; width:100%; }
-.next-board ul { list-style:none; margin:0; padding:0; }
-.next-board li { align-items:baseline; border-top:1px solid #c9c7bf; display:flex; font-size:1.02rem; gap:1.2rem; padding:.8rem 0; }
-.next-board li .label { width:3.5rem; }
-.next-board li.todo { color:#77756e; }
-.next-board li.todo .label { color:var(--orange); }
+.board-panel { align-items:center; display:grid; gap:3rem; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.board-panel img { display:block; height:auto; max-width:26rem; width:100%; }
+.board-panel ul { list-style:none; margin:0; padding:0; }
+.board-panel li { align-items:baseline; border-top:1px solid #c9c7bf; display:flex; font-size:1.02rem; gap:1.2rem; padding:.8rem 0; }
+.board-panel li .label { color:var(--orange); flex:none; width:4.5rem; }
 @media (max-width:900px) {
   .flow ol { gap:.8rem 0; grid-template-columns:repeat(4,1fr); }
   .flow-loop { display:none; }
-  .c-panel, .budgets, .next-board { grid-template-columns:1fr; }
+  .c-panel, .budgets, .board-panel { grid-template-columns:1fr; }
   .c-text { position:static; }
   .spec { grid-template-columns:1fr 1fr; }
   .revisions { grid-template-columns:1fr 1fr; }
@@ -329,8 +322,6 @@ button.pd-key.play:hover { background:#f5885f; }
 .history .h-pic img { aspect-ratio:16 / 10; background:#fff; display:block; filter:grayscale(calc(1 - var(--m))); height:auto; object-fit:cover; opacity:calc(.5 + var(--m) * .5); transition:filter .35s, opacity .35s; width:100%; }
 .history li.on { --m:1; }
 .history .now .pill { background:var(--orange); }
-.history .next .pill { background:transparent; border:2px dashed color-mix(in srgb, var(--orange) calc(var(--m) * 100%), var(--grey)); color:color-mix(in srgb, var(--orange) calc(var(--m) * 100%), var(--grey)); }
-.history .next .stem { background:repeating-linear-gradient(to bottom, color-mix(in srgb, var(--orange) calc(var(--m) * 100%), var(--grey)) 0 6px, transparent 6px 12px); }
 /* In process, Reflections, Growth (components/Reflections.tsx): scaffolds the team finishes.
    Anything still "status: outline" in app/content/*.md is drawn dashed. */
 .p-block { border-top:1px solid #c9c7bf; margin-top:6rem; padding-top:6rem; }

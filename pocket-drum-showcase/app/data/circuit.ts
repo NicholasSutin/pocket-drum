@@ -5,7 +5,6 @@
  * - parts and why each was chosen: ../pocket-drum/parts-list.md
  * - revisions R1–R10: ../pocket-drum/revisions.md
  * - footprints and DRC: ../pocket-drum/kicad/README.md
- * The schematic and PCB routing are not started; the page says so.
  */
 
 import sizes from "./footprints.json";
@@ -99,7 +98,7 @@ export const BOOST_V = 5;
 
 /* ── Process ────────────────────────────────────────────────────── */
 
-export type Step = { n: string; title: string; date: string; anchor: string; next?: boolean };
+export type Step = { n: string; title: string; date: string; anchor: string };
 
 export const STEPS: readonly Step[] = [
   { n: "01", title: "Spec", date: "Nov 15", anchor: "c-spec" },
@@ -109,7 +108,7 @@ export const STEPS: readonly Step[] = [
   { n: "05", title: "Sketch to scale", date: "Nov 17", anchor: "c-sketch" },
   { n: "06", title: "KiCad check", date: "Nov 21", anchor: "c-kicad" },
   { n: "07", title: "Revise", date: "Nov 15–24", anchor: "c-revise" },
-  { n: "08", title: "Schematic and PCB", date: "Next", anchor: "c-next", next: true },
+  { n: "08", title: "Board in KiCad", date: "Nov 21", anchor: "c-board" },
 ];
 
 /** What the board must do (parts-list.md section 1). */
@@ -122,18 +121,18 @@ export const SPEC: readonly { big: string; small: string }[] = [
   { big: "USB-C", small: "charge, code and MIDI" },
 ];
 
-export type Revision = { n: number; title: string; area: string; open?: boolean };
+export type Revision = { n: number; title: string; area: string };
 
-/** revisions.md, one line each. `open` = something still to do (🟡). */
+/** revisions.md, one line each. */
 export const REVISIONS: readonly Revision[] = [
   { n: 1, title: "LEDs need 5 V: boost and level shifter added", area: "Power" },
   { n: 2, title: "Knobs moved from 1 mm to 52 mm apart", area: "Layout" },
-  { n: 3, title: "Battery plug moved 2 mm off the battery", area: "Battery", open: true },
+  { n: 3, title: "Battery plug moved 2 mm off the battery", area: "Battery" },
   { n: 4, title: "Locating pegs made unplated", area: "Footprints" },
   { n: 5, title: "USB-C footprint swapped: pads too close", area: "USB-C" },
   { n: 6, title: "Knob footprint swapped: courtyard crossed itself", area: "Knobs" },
   { n: 7, title: "LED footprint swapped: no light window", area: "LEDs" },
-  { n: 8, title: "Screen: module to bare glass panel", area: "Screen", open: true },
+  { n: 8, title: "Screen: module to bare glass panel", area: "Screen" },
   { n: 9, title: "Speaker footprint and 3D models drawn", area: "Speaker" },
   { n: 10, title: "Layout B3 and mockup redrawn for the real screen", area: "Layout" },
 ];

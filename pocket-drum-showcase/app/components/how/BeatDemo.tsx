@@ -127,7 +127,7 @@ export function BeatDemo() {
         <button type="button" className="label" aria-pressed={sound} onClick={toggleSound}>{sound ? "Sound on" : "Sound off"}</button>
         <button type="button" className="label" onClick={() => setPattern(fresh)}>Reset the beat</button>
       </p>
-      <p className="label beat-note">A web version of the controls. The knobs and other keys do nothing here, and the board's own firmware isn't written yet.</p>
+      <p className="label beat-note">A web version of the controls. The knobs and other keys do nothing here.</p>
     </div>
   </div>;
 }
