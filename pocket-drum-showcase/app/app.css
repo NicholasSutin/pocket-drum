@@ -263,8 +263,19 @@ button.pd-key.play:hover { background:#f5885f; }
 .renders-grid img { background:#d9dadb; display:block; height:auto; width:100%; }
 .renders-grid figcaption { color:#6c6b66; margin-top:.7rem; }
 .questions { padding-top:clamp(5rem,11vw,10rem); }
-.questions h2 { font-size:clamp(3.8rem,9vw,10rem); margin-bottom:clamp(2rem,4vw,3.5rem); padding:0 clamp(1.25rem,4vw,4rem); }
-.questions img { background:#d9dadb; display:block; height:auto; width:100%; }
+/* Nudged 180px down over the fade and the image without moving anything else; z-index keeps it above the image box. */
+.questions h2 { font-size:clamp(3.8rem,9vw,10rem); margin-bottom:clamp(1rem,2vw,2rem); padding:0 clamp(1.25rem,4vw,4rem); position:relative; text-align:center; translate:0 180px; z-index:1; }
+/* The lineup's backdrop runs from #e0e0e0 on the left to #d7d7d7 on the right. The box matches it
+   and fades in from the page colour above; the top 20px of the image are softly blurred into it. */
+.questions-image { --fade:clamp(4rem,9vw,8rem); background:linear-gradient(var(--paper), transparent var(--fade)), linear-gradient(90deg, #e0e0e0 17%, #d7d7d7 75%); padding-top:var(--fade); position:relative; }
+.questions-image img { display:block; height:auto; width:100%; }
+.questions-image::after { content:""; height:20px; left:0; pointer-events:none; position:absolute; right:0; top:var(--fade);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); -webkit-mask-image:linear-gradient(#000, transparent); mask-image:linear-gradient(#000, transparent); }
+/* Overlaid on the lineup's empty floor: the QR code bottom left (left of the monolith board, clear of it
+   below 61% of the image's height), the address centred along the bottom edge. The QR has no box of its
+   own; the gray backdrop is its quiet zone. public/images/qr.svg: made with qrencode, redrawn as filled squares. */
+.questions-image .questions-qr { bottom:clamp(.75rem,2.5vw,2.5rem); height:auto; left:clamp(1.25rem,4vw,4rem); position:absolute; width:clamp(3.5rem,11vw,10rem); }
+.questions-url { bottom:clamp(.75rem,2.5vw,2.5rem); font-family:var(--font-mono); font-size:clamp(.8rem,1.6vw,1.35rem); font-weight:600; left:0; letter-spacing:.04em; margin:0; position:absolute; right:0; text-align:center; }
 
 /* Process: timelapses, where we learned the basics, timeline (components/ProcessSection.tsx) */
 .process { border-top:1px solid #c9c7bf; margin:0 clamp(1.25rem,4vw,4rem); padding:clamp(5rem,9vw,8rem) 0 3rem; scroll-margin-top:0; }
