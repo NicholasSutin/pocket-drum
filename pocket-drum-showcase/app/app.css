@@ -262,6 +262,9 @@ button.pd-key.play:hover { background:#f5885f; }
 .renders-grid figure:first-child { grid-column:1 / -1; }
 .renders-grid img { background:#d9dadb; display:block; height:auto; width:100%; }
 .renders-grid figcaption { color:#6c6b66; margin-top:.7rem; }
+.questions { padding-top:clamp(5rem,11vw,10rem); }
+.questions h2 { font-size:clamp(3.8rem,9vw,10rem); margin-bottom:clamp(2rem,4vw,3.5rem); padding:0 clamp(1.25rem,4vw,4rem); }
+.questions img { background:#d9dadb; display:block; height:auto; width:100%; }
 
 /* Process: timelapses, where we learned the basics, timeline (components/ProcessSection.tsx) */
 .process { border-top:1px solid #c9c7bf; margin:0 clamp(1.25rem,4vw,4rem); padding:clamp(5rem,9vw,8rem) 0 3rem; scroll-margin-top:0; }

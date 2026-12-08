@@ -13,6 +13,9 @@ export function meta({}: Route.MetaArgs) {
   return [{ title: "Pocket Drum — Showcase" }, { name: "description", content: "Pocket Drum: a 16-step drum machine circuit board, designed for ENGR 1000 (Track 1). How it works, part by part, the circuit, renders, and our process, reflections and growth." }];
 }
 
+/** The four-finish lineup, shown again edge to edge under "Questions?" at the very bottom. */
+const LINEUP = RENDERS.find((r) => r.src.endsWith("/lineup.webp"))!;
+
 const LAST = STOPS.length - 1;
 const SCREENS_PER_STOP = 0.95;
 
@@ -120,5 +123,10 @@ export default function Home() {
     </section>
 
     <ProcessSection />
+
+    <section id="questions" className="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Questions?</h2>
+      <img src={LINEUP.src} alt={LINEUP.alt} width={LINEUP.width} height={LINEUP.height} loading="lazy" decoding="async" />
+    </section>
   </main>;
 }
