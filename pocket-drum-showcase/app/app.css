@@ -272,10 +272,12 @@ button.pd-key.play:hover { background:#f5885f; }
 .questions-image::after { content:""; height:20px; left:0; pointer-events:none; position:absolute; right:0; top:var(--fade);
   -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); -webkit-mask-image:linear-gradient(#000, transparent); mask-image:linear-gradient(#000, transparent); }
 /* Overlaid on the lineup's empty floor: the QR code bottom left (left of the monolith board, clear of it
-   below 61% of the image's height), the address centred along the bottom edge. The QR has no box of its
+   below 61% of the image's height), the contact email centred along the bottom edge. The QR has no box of its
    own; the gray backdrop is its quiet zone. public/images/qr.svg: made with qrencode, redrawn as filled squares. */
 .questions-image .questions-qr { bottom:clamp(.75rem,2.5vw,2.5rem); height:auto; left:clamp(1.25rem,4vw,4rem); position:absolute; width:clamp(3.5rem,11vw,10rem); }
 .questions-url { bottom:clamp(.75rem,2.5vw,2.5rem); font-family:var(--font-mono); font-size:clamp(.8rem,1.6vw,1.35rem); font-weight:600; left:0; letter-spacing:.04em; margin:0; position:absolute; right:0; text-align:center; }
+.questions-url a { color:inherit; text-decoration:none; }
+.questions-url a:hover { text-decoration:underline; }
 
 /* Process: timelapses, where we learned the basics, timeline (components/ProcessSection.tsx) */
 .process { border-top:1px solid #c9c7bf; margin:0 clamp(1.25rem,4vw,4rem); padding:clamp(5rem,9vw,8rem) 0 3rem; scroll-margin-top:0; }

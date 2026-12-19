@@ -129,7 +129,7 @@ export default function Home() {
       <div className="questions-image">
         <img src={LINEUP.src} alt={LINEUP.alt} width={LINEUP.width} height={LINEUP.height} loading="lazy" decoding="async" />
         <img className="questions-qr" src="/images/qr.svg" alt="QR code that opens drum.nicholassutin.com" width={29} height={29} loading="lazy" />
-        <p className="questions-url">drum.nicholassutin.com</p>
+        <p className="questions-url"><a href="mailto:drum@nicholassutin.com">drum@nicholassutin.com</a></p>
       </div>
     </section>
   </main>;
